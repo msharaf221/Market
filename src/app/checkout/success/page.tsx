@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CheckCircle2, Navigation, QrCode, Wallet } from "lucide-react";
+import { InstaPayPanel } from "@/components/instapay-panel";
 import { OrderCard } from "@/components/order-card";
+import { PaymentCardForm } from "@/components/payment-card-form";
 import { Reveal } from "@/components/motion";
 import { getOrderByNumber } from "@/lib/data";
-import { formatEGP, PAYMENT_METHODS } from "@/lib/format";
+import { formatEGP, orderIsPaid, PAYMENT_METHODS } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,7 @@ export default async function SuccessPage({
   const { o } = await searchParams;
   if (!o) redirect("/");
   const order = await getOrderByNumber(o);
+  const paid = order ? orderIsPaid(order.status, order.paymentMethod) : false;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
@@ -42,7 +45,21 @@ export default async function SuccessPage({
       </Reveal>
 
       {/* payment instructions */}
-      {order && order.paymentMethod === "fawry" && order.fawryRef && (
+      {order && order.paymentMethod === "card" && !paid && (
+        <Reveal delay={0.08}>
+          <div className="mt-10">
+            <PaymentCardForm orderNumber={order.orderNumber} totalCents={order.totalCents} />
+          </div>
+        </Reveal>
+      )}
+      {order && order.paymentMethod === "instapay" && !paid && (
+        <Reveal delay={0.08}>
+          <div className="mt-10">
+            <InstaPayPanel orderNumber={order.orderNumber} totalCents={order.totalCents} />
+          </div>
+        </Reveal>
+      )}
+      {order && order.paymentMethod === "fawry" && order.fawryRef && !paid && (
         <Reveal delay={0.08}>
           <div className="mt-10 overflow-hidden rounded-3xl border-2 border-dashed border-clay/40 bg-clay/5 p-6 text-center sm:p-8">
             <p className="flex items-center justify-center gap-2 text-sm font-bold text-clay">
@@ -67,7 +84,7 @@ export default async function SuccessPage({
           </div>
         </Reveal>
       )}
-      {order && order.paymentMethod === "wallet" && (
+      {order && order.paymentMethod === "wallet" && !paid && (
         <Reveal delay={0.08}>
           <div className="mt-10 flex items-start gap-3 rounded-3xl border-2 border-dashed border-forest/30 bg-forest/5 p-6 sm:p-8">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-forest/10 text-forest">

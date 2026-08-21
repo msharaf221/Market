@@ -50,7 +50,7 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
         <div className="flex items-start gap-2.5 border-b border-amber-200/60 bg-amber-50 px-6 py-4 text-[13px] font-semibold leading-6 text-amber-800 sm:px-8">
           <ShieldAlert className="mt-0.5 size-4.5 shrink-0" />
           <span>
-            {order.paymentMethod === "fawry" ? (
+            {order.paymentMethod === "fawry" && (
               <>
                 بانتظار الدفع: ادفع {formatEGP(order.totalCents)} في أي ماكينة فوري/ATM
                 برقم المرجع{" "}
@@ -59,7 +59,8 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
                 </b>{" "}
                 خلال 72 ساعة، وهنبدأ التجهيز فور وصول الدفع.
               </>
-            ) : (
+            )}
+            {order.paymentMethod === "wallet" && (
               <>
                 بانتظار تأكيد التحويل بكود{" "}
                 <b className="rounded bg-amber-100 px-2 py-0.5 font-mono" dir="ltr">
@@ -68,7 +69,32 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
                 — لو في أي مشكلة هنتواصل معاك على التليفون.
               </>
             )}
+            {(order.paymentMethod === "card" || order.paymentMethod === "instapay") && (
+              <>
+                بانتظار إتمام الدفع {order.paymentMethod === "card" ? "بالبطاقة" : "بانستا باي"} —
+                افتح صفحة الطلب من رابط النجاح وخلص خطوة الدفع، وهنبدأ التجهيز على طول.
+              </>
+            )}
           </span>
+        </div>
+      )}
+
+      {/* paid badge */}
+      {paid && order.paymentMethod !== "cash" && (
+        <div className="flex items-center gap-2.5 border-b border-forest/15 bg-forest/5 px-6 py-4 text-[13px] font-bold text-forest sm:px-8">
+          <CheckCircle2 className="size-5 shrink-0" />
+          تم الدفع بنجاح
+          {order.receiptId && (
+            <span className="text-[11px] font-semibold text-ink/50">
+              — إيصال{" "}
+              <b className="font-mono" dir="ltr">
+                {order.receiptId}
+              </b>
+              {order.paidAt
+                ? ` في ${new Intl.DateTimeFormat("ar-EG-u-nu-latn", { dateStyle: "medium", timeStyle: "short" }).format(order.paidAt)}`
+                : ""}
+            </span>
+          )}
         </div>
       )}
 

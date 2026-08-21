@@ -7,10 +7,12 @@ import { useEffect, useState, useTransition } from "react";
 import {
   Banknote,
   CreditCard,
+  Landmark,
   Leaf,
   Lock,
   MapPin,
   Phone,
+  QrCode,
   ShoppingBasket,
   Tag,
   Trash2,
@@ -31,7 +33,9 @@ import {
 
 const PAYMENTS = [
   { value: "cash", label: "الدفع عند الاستلام", desc: "كاش أو بالمحفظة للمندوب", icon: Banknote },
-  { value: "fawry", label: "فوري", desc: "ادفع من أي ماكينة ATM أو منفذ فوري", icon: CreditCard },
+  { value: "card", label: "بطاقة بنكية", desc: "Visa / Mastercard / ميزة", icon: CreditCard },
+  { value: "instapay", label: "انستا باي", desc: "تحويل من تطبيق بنكه", icon: Landmark },
+  { value: "fawry", label: "فوري", desc: "ادفع من أي ماكينة ATM أو منفذ فوري", icon: QrCode },
   { value: "wallet", label: "محفظة إلكترونية", desc: "فودافون كاش / أورانج ماني", icon: Wallet },
 ] as const;
 
@@ -268,6 +272,18 @@ export function CheckoutForm() {
           </div>
 
           {/* تعليمات طريقة الدفع */}
+          {payment === "card" && (
+            <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
+              بعد تأكيد الطلب هتلاقي نموذج الدفع على صفحة الطلب — ادفع بالبطاقة وهنبدأ
+              التجهيز فور تأكيد العملية.
+            </p>
+          )}
+          {payment === "instapay" && (
+            <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
+              بعد تأكيد الطلب هتختار بنكك وتكمل التحويل من تطبيق البنك (انستا باي) —
+              الطلب بيتأكد فور وصول التحويل.
+            </p>
+          )}
           {payment === "fawry" && (
             <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
               بعد تأكيد الطلب هيظهرلك <b>رقم مرجعي فوري</b> — ادفع الإجمالي من أي

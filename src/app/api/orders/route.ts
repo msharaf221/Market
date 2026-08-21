@@ -28,7 +28,9 @@ export async function POST(req: Request) {
     if (!/^01[0-9]{9}$/.test(phone)) return Response.json({ ok: false, message: "رقم الموبايل غير صحيح — مثال: 01012345678" }, { status: 400 });
     if (!(city in DELIVERY_FEES)) return Response.json({ ok: false, message: "اختار المدينة" }, { status: 400 });
     if (address.length < 10) return Response.json({ ok: false, message: "اكتب العنوان بالتفصيل" }, { status: 400 });
-    if (!["cash", "fawry", "wallet"].includes(paymentMethod)) return Response.json({ ok: false, message: "طريقة دفع غير صحيحة" }, { status: 400 });
+    if (!["cash", "fawry", "wallet", "card", "instapay"].includes(paymentMethod)) {
+      return Response.json({ ok: false, message: "طريقة دفع غير صحيحة" }, { status: 400 });
+    }
     if (paymentMethod === "wallet" && walletCode.length < 6) {
       return Response.json({ ok: false, message: "اكتب كود تحويل المحفظة (6 أرقام على الأقل)" }, { status: 400 });
     }
@@ -80,6 +82,7 @@ export async function POST(req: Request) {
       paymentMethod === "fawry"
         ? `F${Math.floor(1000000000 + Math.random() * 9000000000)}`
         : null;
+    // الكاش بيتجهز على طول — الباقي (فوري/محفظة/كارت/انستا باي) لحد تأكيد الدفع
     const status = paymentMethod === "cash" ? "قيد التجهيز" : "بانتظار الدفع";
 
     const [order] = await db

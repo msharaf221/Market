@@ -307,6 +307,8 @@ export type TrackedOrder = {
   discountCents: number;
   fawryRef: string | null;
   walletCode: string | null;
+  receiptId: string | null;
+  paidAt: Date | null;
   subtotalCents: number;
   deliveryCents: number;
   totalCents: number;

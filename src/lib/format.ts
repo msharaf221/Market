@@ -40,9 +40,27 @@ export const PAYMENT_METHODS: Record<string, string> = {
   cash: "الدفع عند الاستلام",
   fawry: "فوري",
   wallet: "محفظة إلكترونية",
+  card: "بطاقة بنكية (Visa)",
+  instapay: "انستا باي",
 };
 
 export const STORE_WALLET_NUMBER = "01112345678";
+
+/** البنوك المعتمدة في خدمة انستا باي المصرية */
+export const EGYPTIAN_BANKS = [
+  { code: "CIB", name: "البنك التجاري الدولي CIB" },
+  { code: "BMIS", name: "بنك مصر" },
+  { code: "NBE", name: "البنك الأهلي المصري" },
+  { code: "HCB", name: "HSBC مصر" },
+  { code: "QNB", name: "البنك الأهلي قطر الوطني" },
+  { code: "BOD", name: "بنك بلوم مصر" },
+  { code: "NIB", name: "بنك الإسكندرية" },
+  { code: "SAIB", name: "بنك_SAIB (السعودي الألماني)" },
+  { code: "BDC", name: "بنك القاهرة" },
+  { code: "ADF", name: "بنك أبو ظبي الأول" },
+  { code: "AIB", name: "بنك أبو ظبي الإسلامي" },
+  { code: "QIB", name: "بنك قطر الإسلامي" },
+] as const;
 
 export const ORDER_STEPS = [
   { key: "received", label: "تم الاستلام" },

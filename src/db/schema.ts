@@ -60,11 +60,13 @@ export const orders = pgTable("orders", {
   city: text("city").notNull(),
   address: text("address").notNull(),
   notes: text("notes"),
-  paymentMethod: text("payment_method").notNull().default("cash"), // cash | fawry | wallet
+  paymentMethod: text("payment_method").notNull().default("cash"), // cash | fawry | wallet | card | instapay
   couponCode: text("coupon_code"),
   discountCents: integer("discount_cents").notNull().default(0),
   fawryRef: text("fawry_ref"),
   walletCode: text("wallet_code"),
+  receiptId: text("receipt_id"),
+  paidAt: timestamp("paid_at", { withTimezone: true }),
   subtotalCents: integer("subtotal_cents").notNull(),
   deliveryCents: integer("delivery_cents").notNull(),
   totalCents: integer("total_cents").notNull(),
