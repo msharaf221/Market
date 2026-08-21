@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { db, pool } from "./index";
-import { categories, products, reviews } from "./schema";
+import { categories, coupons, products, reviews } from "./schema";
 
 const px = (id: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=900`;
@@ -320,11 +320,45 @@ const THREE = [
   "مش وحش بس توقعت أحسن، هجرب مرة كمان وأشوف.",
 ];
 
+/* ---------------- coupons ---------------- */
+const inDays = (n: number) => new Date(Date.now() + n * 24 * 60 * 60 * 1000);
+
+const COUPONS = [
+  {
+    code: "WELCOME10",
+    description: "خصم 10% على أول طلب — للطلبات فوق 200 ج.م",
+    discountType: "percent" as const,
+    discountValue: 10,
+    minOrderCents: 20000,
+    maxUses: 500,
+    expiresAt: inDays(60),
+  },
+  {
+    code: "BALADI50",
+    description: "خصم 50 ج.م ثابت — للطلبات فوق 500 ج.م",
+    discountType: "fixed" as const,
+    discountValue: 5000,
+    minOrderCents: 50000,
+    maxUses: 200,
+    expiresAt: inDays(30),
+  },
+  {
+    code: "FRESH20",
+    description: "خصم 20% للطلبات فوق 1000 ج.م",
+    discountType: "percent" as const,
+    discountValue: 20,
+    minOrderCents: 100000,
+    maxUses: 100,
+    expiresAt: inDays(14),
+  },
+];
+
 async function main() {
   console.log("Seeding categories...");
   await db.delete(reviews);
   await db.delete(products);
   await db.delete(categories);
+  await db.delete(coupons);
 
   const insertedCats = await db.insert(categories).values(CATS).returning();
   const catId = new Map(insertedCats.map((c) => [c.slug, c.id]));
@@ -372,8 +406,11 @@ async function main() {
 
   await db.insert(reviews).values(reviewRows);
 
+  console.log("Seeding coupons...");
+  await db.insert(coupons).values(COUPONS);
+
   console.log(
-    `Done: ${insertedCats.length} categories, ${insertedProducts.length} products, ${reviewRows.length} reviews.`
+    `Done: ${insertedCats.length} categories, ${insertedProducts.length} products, ${reviewRows.length} reviews, ${COUPONS.length} coupons.`
   );
 }
 

@@ -46,6 +46,8 @@ const SHOP_LINKS = [
 ];
 
 const HELP_LINKS = [
+  { href: "/track", label: "تتبع طلبك" },
+  { href: "/search", label: "البحث في المنتجات" },
   { href: "/products?sale=1", label: "عروض الأسبوع" },
   { href: "/#story", label: "قصتنا" },
   { href: "/#contact", label: "تواصل معنا" },
@@ -153,7 +155,10 @@ export function SiteFooter() {
                 <Wallet className="size-3.5 text-saffron" /> الدفع عند الاستلام
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1.5 text-[11px] font-semibold text-cream/70">
-                <CreditCard className="size-3.5 text-saffron" /> فيزا / ماستركارد / ميزة
+                <CreditCard className="size-3.5 text-saffron" /> فوري / أي ماكينة ATM
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1.5 text-[11px] font-semibold text-cream/70">
+                <Phone className="size-3.5 text-saffron" /> فودافون كاش / أورانج ماني
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1.5 text-[11px] font-semibold text-cream/70">
                 <Leaf className="size-3.5 text-saffron" /> طازج 100%

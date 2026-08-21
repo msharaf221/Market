@@ -1,18 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import {
-  CheckCircle2,
-  ChefHat,
-  Clock,
-  MapPin,
-  Phone,
-  ShoppingBasket,
-  Truck,
-} from "lucide-react";
+import { CheckCircle2, Navigation, QrCode, Wallet } from "lucide-react";
+import { OrderCard } from "@/components/order-card";
 import { Reveal } from "@/components/motion";
 import { getOrderByNumber } from "@/lib/data";
-import { formatDateAR, formatEGP, PAYMENT_METHODS } from "@/lib/format";
+import { formatEGP, PAYMENT_METHODS } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -35,125 +27,74 @@ export default async function SuccessPage({
             <CheckCircle2 className="size-10" strokeWidth={1.6} />
           </span>
           <h1 className="mt-6 font-display text-3xl font-extrabold text-forest-deep sm:text-4xl">
-            طلبك وصلنا يا {order ? order.customerName.split(" ")[0] : "غالي"}!
+            {order && order.status === "بانتظار الدفع"
+              ? "طلبك في انتظارك يا غالي!"
+              : `طلبك وصلنا يا ${order ? order.customerName.split(" ")[0] : "غالي"}!`}
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-ink/55">
-            فريق قناوي بدأ يجهز طلبك بالفعل، وهنتواصل معاك تليفونياً لتأكيد ميعاد
-            التوصيل. شكراً لثقتك.
+            {order && order.status === "بانتظار الدفع" ? (
+              "خلص خطوة الدفع اللي تحت، وهنبعتلك تأكيد على طول ونبدأ نجهز طلبك."
+            ) : (
+              "فريق قناوي بدأ يجهز طلبك بالفعل، وهنتواصل معاك تليفونياً لتأكيد ميعاد التوصيل. شكراً لثقتك."
+            )}
           </p>
         </div>
       </Reveal>
 
+      {/* payment instructions */}
+      {order && order.paymentMethod === "fawry" && order.fawryRef && (
+        <Reveal delay={0.08}>
+          <div className="mt-10 overflow-hidden rounded-3xl border-2 border-dashed border-clay/40 bg-clay/5 p-6 text-center sm:p-8">
+            <p className="flex items-center justify-center gap-2 text-sm font-bold text-clay">
+              <QrCode className="size-5" />
+              خطوة أخيرة: ادفع عن طريق فوري
+            </p>
+            <p className="mt-4 text-xs text-ink/55">رقم المرجع</p>
+            <p className="font-mono text-4xl font-extrabold tracking-widest text-forest-deep" dir="ltr">
+              {order.fawryRef}
+            </p>
+            <p className="mt-2 text-sm font-bold text-ink/70">
+              المبلغ: <span className="text-forest">{formatEGP(order.totalCents)}</span>
+            </p>
+            <ul className="mx-auto mt-5 max-w-md space-y-2 text-right text-[12px] leading-6 text-ink/60">
+              <li>1. ادخل أي ماكينة ATM أو تطبيق بنكك واختار «فوري».</li>
+              <li>2. اختار «سداد فواتير» ثم «المرجعي المباشر» وادخل الرقم.</li>
+              <li>3. ادفع المبلغ، وهنبعتلك تأكيد فور وصول الدفع (خلال دقائق).</li>
+            </ul>
+            <p className="mt-4 text-[11px] font-bold text-clay">
+              مفيش استعجال — الرقم شغال لحد 72 ساعة.
+            </p>
+          </div>
+        </Reveal>
+      )}
+      {order && order.paymentMethod === "wallet" && (
+        <Reveal delay={0.08}>
+          <div className="mt-10 flex items-start gap-3 rounded-3xl border-2 border-dashed border-forest/30 bg-forest/5 p-6 sm:p-8">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-forest/10 text-forest">
+              <Wallet className="size-5" />
+            </span>
+            <div>
+              <p className="text-sm font-bold text-forest-deep">
+                بنأكد تحويلك دلوقتي
+              </p>
+              <p className="mt-1 text-[13px] leading-7 text-ink/60">
+                استلمنا كود التحويل{" "}
+                <b className="font-mono" dir="ltr">
+                  {order.walletCode}
+                </b>{" "}
+                — الفريق بيأكد المبلغ على المحفظة، ولو فيه أي حاجة مش تمام
+                هنتواصل معاك على{" "}
+                <span dir="ltr">{order.phone}</span>.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      )}
+
       {order ? (
         <Reveal delay={0.12}>
-          <div className="mt-10 overflow-hidden rounded-3xl border border-ink/8 bg-white shadow-[0_20px_60px_-30px_rgb(27_26_21/0.3)]">
-            {/* order number band */}
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-forest-deep px-6 py-5 text-cream sm:px-8">
-              <div>
-                <p className="text-[11px] text-cream/55">رقم الطلب</p>
-                <p className="font-display text-xl font-extrabold tracking-wide" dir="ltr">
-                  {order.orderNumber}
-                </p>
-              </div>
-              <div className="text-left">
-                <p className="text-[11px] text-cream/55">{formatDateAR(order.createdAt)}</p>
-                <p className="text-sm font-bold text-saffron">
-                  {PAYMENT_METHODS[order.paymentMethod] ?? order.paymentMethod}
-                </p>
-              </div>
-            </div>
-
-            {/* timeline */}
-            <div className="border-b border-ink/8 px-6 py-6 sm:px-8">
-              <div className="flex items-center justify-between">
-                {[
-                  { icon: CheckCircle2, label: "تم الاستلام", active: true },
-                  { icon: ChefHat, label: "قيد التجهيز", active: false },
-                  { icon: Truck, label: "في الطريق", active: false },
-                  { icon: ShoppingBasket, label: "تم التوصيل", active: false },
-                ].map((s, i, arr) => (
-                  <div key={s.label} className="flex flex-1 items-center last:flex-none">
-                    <div className="flex flex-col items-center gap-1.5">
-                      <span
-                        className={`grid size-10 place-items-center rounded-full border-2 ${
-                          s.active
-                            ? "border-forest bg-forest text-white"
-                            : "border-ink/12 bg-white text-ink/35"
-                        }`}
-                      >
-                        <s.icon className="size-4.5" />
-                      </span>
-                      <span
-                        className={`text-[10px] font-bold sm:text-[11px] ${
-                          s.active ? "text-forest" : "text-ink/40"
-                        }`}
-                      >
-                        {s.label}
-                      </span>
-                    </div>
-                    {i < arr.length - 1 && (
-                      <span className="mx-1 mb-5 h-0.5 flex-1 rounded-full bg-ink/10 sm:mx-2" />
-                    )}
-                  </div>
-                ))}
-              </div>
-              <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] text-ink/50">
-                <Clock className="size-3.5 text-forest" />
-                التوصيل المتوقع: خلال ساعتين من الآن
-              </p>
-            </div>
-
-            {/* items */}
-            <ul className="divide-y divide-ink/6 px-6 sm:px-8">
-              {order.items.map((item) => (
-                <li key={item.id} className="flex items-center gap-3 py-4">
-                  <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-sand">
-                    {item.image && (
-                      <Image src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
-                    )}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold">{item.name}</p>
-                    <p className="text-[11px] text-ink/45">
-                      {item.unit} × {item.qty}
-                    </p>
-                  </div>
-                  <p className="text-sm font-bold text-forest">
-                    {formatEGP(item.priceCents * item.qty)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            {/* totals */}
-            <div className="space-y-2 border-t border-ink/8 bg-sand/40 px-6 py-5 text-sm sm:px-8">
-              <div className="flex justify-between text-ink/60">
-                <span>المجموع الفرعي</span>
-                <span>{formatEGP(order.subtotalCents)}</span>
-              </div>
-              <div className="flex justify-between text-ink/60">
-                <span>التوصيل</span>
-                <span>{order.deliveryCents === 0 ? "مجاني" : formatEGP(order.deliveryCents)}</span>
-              </div>
-              <div className="flex justify-between border-t border-ink/10 pt-3 font-display text-base font-extrabold text-forest-deep">
-                <span>الإجمالي</span>
-                <span>{formatEGP(order.totalCents)}</span>
-              </div>
-            </div>
-
-            {/* address */}
-            <div className="flex flex-wrap gap-x-10 gap-y-4 border-t border-ink/8 px-6 py-5 text-sm sm:px-8">
-              <p className="flex items-start gap-2 text-ink/65">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-forest" />
-                <span>
-                  {order.city} — {order.address}
-                </span>
-              </p>
-              <p className="flex items-center gap-2 text-ink/65">
-                <Phone className="size-4 shrink-0 text-forest" />
-                <span dir="ltr">{order.phone}</span>
-              </p>
-            </div>
+          <div className="mt-10">
+            <OrderCard order={order} />
           </div>
         </Reveal>
       ) : (
@@ -168,18 +109,25 @@ export default async function SuccessPage({
       <Reveal delay={0.2}>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
+            href={`/track?q=${o ?? ""}`}
+            className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-white transition hover:bg-forest-deep"
+          >
+            <Navigation className="size-4.5" />
+            تتبع طلبك
+          </Link>
+          <Link
             href="/products"
-            className="rounded-full bg-forest px-8 py-4 text-sm font-bold text-white transition hover:bg-forest-deep"
+            className="rounded-full border-2 border-ink/10 bg-white px-8 py-[14px] text-sm font-bold text-ink/70 transition hover:border-forest hover:text-forest"
           >
             متابعة التسوق
           </Link>
-          <Link
-            href="/"
-            className="rounded-full border-2 border-ink/10 bg-white px-8 py-[14px] text-sm font-bold text-ink/70 transition hover:border-forest hover:text-forest"
-          >
-            الرئيسية
-          </Link>
         </div>
+        {order && (
+          <p className="mt-6 text-center text-[11px] text-ink/40">
+            طريقة الدفع: {PAYMENT_METHODS[order.paymentMethod] ?? order.paymentMethod} —
+            احتفظ برقم الطلب ده <b dir="ltr">{order.orderNumber}</b> للاستفسار.
+          </p>
+        )}
       </Reveal>
     </div>
   );

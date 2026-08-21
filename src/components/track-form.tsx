@@ -1,0 +1,40 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Search } from "lucide-react";
+
+export function TrackForm({ defaultValue = "" }: { defaultValue?: string }) {
+  const router = useRouter();
+  const [q, setQ] = useState(defaultValue);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = q.trim();
+    if (!clean) return;
+    router.push(`/track?q=${encodeURIComponent(clean)}`);
+  };
+
+  return (
+    <form
+      onSubmit={submit}
+      className="flex w-full max-w-xl items-center gap-2 rounded-full border-2 border-ink/10 bg-white p-2 shadow-[0_16px_40px_-18px_rgb(27_26_21/0.3)] transition focus-within:border-forest"
+    >
+      <Search className="mr-2 size-5 shrink-0 text-ink/40" />
+      <input
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="اكتب رقم طلبك (QM-123456) أو رقم موبايلك (01xxxxxxxxx)"
+        className="min-w-0 flex-1 bg-transparent text-sm font-semibold outline-none placeholder:font-normal placeholder:text-ink/35"
+        dir="rtl"
+      />
+      <button
+        type="submit"
+        disabled={!q.trim()}
+        className="shrink-0 rounded-full bg-forest px-7 py-3.5 text-sm font-bold text-white transition hover:bg-forest-deep disabled:opacity-40"
+      >
+        تتبع
+      </button>
+    </form>
+  );
+}

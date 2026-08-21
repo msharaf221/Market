@@ -79,7 +79,7 @@ export function CartButton({ className = "" }: { className?: string }) {
   const open = useCart((s) => s.open);
   const count = useCart((s) => s.items.reduce((n, i) => n + i.qty, 0));
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => setMounted(true), []); // eslint-disable-line react-hooks/set-state-in-effect -- hydration guard
 
   return (
     <button

@@ -38,6 +38,27 @@ export function deliveryFeeFor(city: string, subtotalCents: number): number {
 
 export const PAYMENT_METHODS: Record<string, string> = {
   cash: "الدفع عند الاستلام",
-  card: "بطاقة بنكية",
+  fawry: "فوري",
   wallet: "محفظة إلكترونية",
 };
+
+export const STORE_WALLET_NUMBER = "01112345678";
+
+export const ORDER_STEPS = [
+  { key: "received", label: "تم الاستلام" },
+  { key: "preparing", label: "قيد التجهيز" },
+  { key: "out", label: "في الطريق" },
+  { key: "delivered", label: "تم التوصيل" },
+] as const;
+
+/** خريطة حالة الطلب لمرحلة التتبع (0..3) */
+export function orderStepIndex(status: string): number {
+  if (status.includes("تم التوصيل")) return 3;
+  if (status.includes("الطريق") || status.includes("خرج")) return 2;
+  return 1; // قيد التجهيز / بانتظار الدفع
+}
+
+export function orderIsPaid(status: string, paymentMethod: string): boolean {
+  if (paymentMethod === "cash") return true;
+  return !status.includes("بانتظار الدفع");
+}
