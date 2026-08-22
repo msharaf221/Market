@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { orders } from "@/db/schema";
 import { requireAdminSession } from "@/lib/admin-auth";
+import { notifyOrderStatus } from "@/lib/notify";
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +64,16 @@ export async function POST(req: Request) {
         ...(action === "confirm-payment" ? { paidAt: new Date() } : {}),
       })
       .where(eq(orders.id, id));
+
+    // إشعار العميل بتغيير الحالة
+    const statusMessages: Record<string, string> = {
+      "قيد التجهيز": "فريق قناوي بيجهز طلبك دلوقتي",
+      "خرج للتوصيل": "المندوب خرج بطلبك في الطريق",
+      "تم التوصيل": "تم توصيل طلبك — استمتع 🎉",
+      "ملغي": "نأسف، طلبك اتلغي",
+    };
+    const msg = statusMessages[nextStatus];
+    if (msg) void notifyOrderStatus({ ...order, status: nextStatus, items: [] }, msg);
 
     return Response.json({ ok: true, status: nextStatus });
   } catch (e) {

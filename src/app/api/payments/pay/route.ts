@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { orderItems, orders, products } from "@/db/schema";
 import { payWithCard, payWithInstaPay } from "@/lib/payments/gateway";
 import type { CardInput } from "@/lib/payments/gateway";
+import { notifyPaymentConfirmed } from "@/lib/notify";
 
 export const dynamic = "force-dynamic";
 
@@ -75,6 +76,9 @@ export async function POST(req: Request) {
           .where(eq(products.id, item.productId));
       }
     }
+
+    // إشعار تأكيد الدفع
+    void notifyPaymentConfirmed({ ...order, status: "قيد التجهيز", items });
 
     return Response.json({
       ok: true,

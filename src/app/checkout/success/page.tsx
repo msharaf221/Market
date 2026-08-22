@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CheckCircle2, Navigation, QrCode, Wallet } from "lucide-react";
+import { CheckCircle2, MessageCircle, Navigation, QrCode, Wallet } from "lucide-react";
 import { InstaPayPanel } from "@/components/instapay-panel";
 import { OrderCard } from "@/components/order-card";
 import { PaymentCardForm } from "@/components/payment-card-form";
 import { Reveal } from "@/components/motion";
 import { getOrderByNumber } from "@/lib/data";
 import { formatEGP, orderIsPaid, PAYMENT_METHODS } from "@/lib/format";
+import { waLink } from "@/lib/notify";
 
 export const dynamic = "force-dynamic";
 
@@ -132,6 +133,27 @@ export default async function SuccessPage({
             <Navigation className="size-4.5" />
             تتبع طلبك
           </Link>
+          {order && (
+            <a
+              href={waLink(
+                order.phone,
+                [
+                  "🧺 قناوي ماركت — تأكيد طلب",
+                  `رقم الطلب: ${order.orderNumber}`,
+                  `الإجمالي: ${formatEGP(order.totalCents)}`,
+                  `الدفع: ${PAYMENT_METHODS[order.paymentMethod] ?? order.paymentMethod}`,
+                  "",
+                  "شكراً لثقتك 🌿",
+                ].join("\n")
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#1ebe5b]"
+            >
+              <MessageCircle className="size-5" />
+              تأكيد بالواتساب
+            </a>
+          )}
           <Link
             href="/products"
             className="rounded-full border-2 border-ink/10 bg-white px-8 py-[14px] text-sm font-bold text-ink/70 transition hover:border-forest hover:text-forest"

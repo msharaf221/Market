@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { orderItems, orders, products } from "@/db/schema";
 import { DELIVERY_FEES, deliveryFeeFor } from "@/lib/format";
 import { recordCouponUse, validateCoupon } from "@/lib/data";
+import { notifyOrderCreated } from "@/lib/notify";
 
 export const dynamic = "force-dynamic";
 
@@ -110,6 +111,9 @@ export async function POST(req: Request) {
     await db.insert(orderItems).values(orderLines.map((l) => ({ ...l, orderId: order.id })));
 
     if (discount > 0) await recordCouponUse(couponCode);
+
+    // إشعارات (مش حرجة — فشلها ما يوقفش الطلب)
+    void notifyOrderCreated({ ...order, items: orderLines });
 
     return Response.json({
       ok: true,

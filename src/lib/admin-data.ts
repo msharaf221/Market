@@ -1,6 +1,6 @@
 import { asc, desc, eq, inArray, ilike, lt, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { categories, orderItems, orders, products, reviews } from "@/db/schema";
+import { categories, notifications, orderItems, orders, products, reviews } from "@/db/schema";
 
 /* ---------- dashboard stats ---------- */
 export async function getAdminStats() {
@@ -172,6 +172,19 @@ export async function listAdminReviews(limit = 50) {
       .from(reviews)
       .innerJoin(products, eq(products.id, reviews.productId))
       .orderBy(desc(reviews.createdAt))
+      .limit(limit);
+  } catch {
+    return [];
+  }
+}
+
+/* ---------- notifications ---------- */
+export async function listAdminNotifications(limit = 60) {
+  try {
+    return await db
+      .select()
+      .from(notifications)
+      .orderBy(desc(notifications.createdAt), desc(notifications.id))
       .limit(limit);
   } catch {
     return [];

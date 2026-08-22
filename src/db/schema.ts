@@ -102,6 +102,21 @@ export const orderItems = pgTable("order_items", {
   qty: integer("qty").notNull(),
 });
 
+export const notifications = pgTable("notifications", {
+  id: serial("id").primaryKey(),
+  type: text("type").notNull(), // order_created | payment_confirmed | status_updated
+  channel: text("channel").notNull(), // email | whatsapp
+  recipient: text("recipient").notNull(), // phone or email
+  subject: text("subject").notNull().default(""),
+  body: text("body").notNull().default(""),
+  waLink: text("wa_link"),
+  orderNumber: text("order_number"),
+  status: text("status").notNull().default("simulated"), // simulated | sent | failed
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export type Category = typeof categories.$inferSelect;
 export type Product = typeof products.$inferSelect;
 export type Review = typeof reviews.$inferSelect;

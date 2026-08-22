@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // سماح لـ dev resources (HMR) من مضيف المعاينة
+  allowedDevOrigins: ["*.e2b.app"],
   images: {
     remotePatterns: [
       {

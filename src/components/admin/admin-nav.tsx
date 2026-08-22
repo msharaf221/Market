@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, Star, ClipboardList } from "lucide-react";
+import { LayoutDashboard, Package, Star, ClipboardList, BellRing } from "lucide-react";
 
 const LINKS = [
   { href: "/admin", label: "الداشبورد", icon: LayoutDashboard },
   { href: "/admin/products", label: "المنتجات", icon: Package },
   { href: "/admin/orders", label: "الطلبات", icon: ClipboardList },
   { href: "/admin/reviews", label: "التقييمات", icon: Star },
+  { href: "/admin/notifications", label: "الإشعارات", icon: BellRing },
 ];
 
 export function AdminNav() {
