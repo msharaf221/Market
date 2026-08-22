@@ -1,6 +1,6 @@
-import { and, desc, eq, gte, ilike, isNotNull, lte, ne, or, sql } from "drizzle-orm";
+import { and, desc, eq, gte, ilike, isNotNull, isNull, lte, ne, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { categories, orderItems, orders, products, reviews } from "@/db/schema";
+import { categories, coupons, orderItems, orders, products, reviews } from "@/db/schema";
 
 /* ---------- types ---------- */
 export type ProductListItem = {
@@ -291,6 +291,161 @@ export async function getOrderByNumber(orderNumber: string) {
     return { ...order, items };
   } catch {
     return null;
+  }
+}
+
+/* ---------- order tracking ---------- */
+export type TrackedOrder = {
+  id: number;
+  orderNumber: string;
+  customerName: string;
+  phone: string;
+  city: string;
+  address: string;
+  paymentMethod: string;
+  couponCode: string | null;
+  discountCents: number;
+  fawryRef: string | null;
+  walletCode: string | null;
+  receiptId: string | null;
+  paidAt: Date | null;
+  subtotalCents: number;
+  deliveryCents: number;
+  totalCents: number;
+  status: string;
+  createdAt: Date;
+  items: {
+    id: number;
+    name: string;
+    unit: string;
+    image: string;
+    priceCents: number;
+    qty: number;
+  }[];
+};
+
+export type TrackQueryResult = {
+  kind: "idle" | "invalid" | "order" | "orders";
+  q: string;
+  order: TrackedOrder | null;
+  orders: TrackedOrder[];
+};
+
+async function loadOrderFull(order: typeof orders.$inferSelect): Promise<TrackedOrder> {
+  const items = await db
+    .select({
+      id: orderItems.id,
+      name: orderItems.name,
+      unit: orderItems.unit,
+      image: orderItems.image,
+      priceCents: orderItems.priceCents,
+      qty: orderItems.qty,
+    })
+    .from(orderItems)
+    .where(eq(orderItems.orderId, order.id));
+  return { ...order, items };
+}
+
+/**
+ * بحث عن طلبات: برقم الطلب (QM-…) أو رقم موبايل.
+ * يرجع أحدث طلب لو الرقم يطابق طلب واحد، وكل الطلبات لو بحث بالموبايل.
+ */
+export async function trackOrders(qRaw: string): Promise<TrackQueryResult> {
+  const q = qRaw.trim();
+  if (!q) return { kind: "idle", q, order: null, orders: [] };
+  try {
+    const isOrderNumber = /^qm[-\s]?\d{6,}$/i.test(q);
+    const isPhone = /^01\d{9}$/.test(q.replace(/[\s-]/g, ""));
+    if (!isOrderNumber && !isPhone) return { kind: "invalid", q, order: null, orders: [] };
+
+    let rows: typeof orders.$inferSelect[] = [];
+    if (isOrderNumber) {
+      const clean = "QM-" + q.replace(/[^0-9]/g, "");
+      rows = await db.select().from(orders).where(eq(orders.orderNumber, clean)).limit(1);
+    } else {
+      const phone = q.replace(/[\s-]/g, "");
+      rows = await db
+        .select()
+        .from(orders)
+        .where(eq(orders.phone, phone))
+        .orderBy(desc(orders.createdAt))
+        .limit(20);
+    }
+    if (rows.length === 0) return { kind: "orders", q, order: null, orders: [] };
+
+    const full = await Promise.all(rows.map(loadOrderFull));
+    if (isOrderNumber) return { kind: "order", q, order: full[0], orders: full };
+    return { kind: "orders", q, order: full[0], orders: full };
+  } catch {
+    return { kind: "invalid", q, order: null, orders: [] };
+  }
+}
+
+/* ---------- coupons ---------- */
+export type CouponCheck =
+  | { ok: true; code: string; discountCents: number; description: string }
+  | { ok: false; message: string };
+
+export async function validateCoupon(
+  codeRaw: string,
+  subtotalCents: number
+): Promise<CouponCheck> {
+  const code = codeRaw.trim().toUpperCase();
+  if (!code) return { ok: false, message: "اكتب الكود الأول" };
+  try {
+    const [coupon] = await db
+      .select()
+      .from(coupons)
+      .where(eq(coupons.code, code))
+      .limit(1);
+    if (!coupon || !coupon.isActive) {
+      return { ok: false, message: "الكود ده مش موجود — راجعه من جديد" };
+    }
+    if (coupon.expiresAt && coupon.expiresAt.getTime() < Date.now()) {
+      return { ok: false, message: "الكود ده خلص تاريخه" };
+    }
+    if (coupon.maxUses !== null && coupon.usedCount >= coupon.maxUses) {
+      return { ok: false, message: "الكود ده وصل حد الاستخدما الأقصى" };
+    }
+    if (subtotalCents < coupon.minOrderCents) {
+      const min = Math.round(coupon.minOrderCents / 100);
+      return { ok: false, message: `الكود شغال للطلبات فوق ${min} ج.م فقط` };
+    }
+    const discountCents =
+      coupon.discountType === "percent"
+        ? Math.round((subtotalCents * coupon.discountValue) / 100)
+        : Math.min(coupon.discountValue, subtotalCents);
+    if (discountCents <= 0) {
+      return { ok: false, message: "الخصم صفر على قيمة طلبك الحالية" };
+    }
+    return { ok: true, code, discountCents, description: coupon.description };
+  } catch {
+    return { ok: false, message: "حصل خطأ — جرب تاني" };
+  }
+}
+
+export async function recordCouponUse(code: string): Promise<void> {
+  try {
+    await db
+      .update(coupons)
+      .set({ usedCount: sql`${coupons.usedCount} + 1` })
+      .where(eq(coupons.code, code));
+  } catch {
+    /* غير حرج — عداد الاستخدام بس */
+  }
+}
+
+/** كودات نشطة للعرض كنصيحة في الكاشير */
+export async function getSuggestedCoupons(limit = 2) {
+  try {
+    return await db
+      .select({ code: coupons.code, description: coupons.description })
+      .from(coupons)
+      .where(and(eq(coupons.isActive, true), or(isNull(coupons.expiresAt), gte(coupons.expiresAt, new Date()))))
+      .orderBy(coupons.id)
+      .limit(limit);
+  } catch {
+    return [];
   }
 }
 

@@ -38,6 +38,45 @@ export function deliveryFeeFor(city: string, subtotalCents: number): number {
 
 export const PAYMENT_METHODS: Record<string, string> = {
   cash: "الدفع عند الاستلام",
-  card: "بطاقة بنكية",
+  fawry: "فوري",
   wallet: "محفظة إلكترونية",
+  card: "بطاقة بنكية (Visa)",
+  instapay: "انستا باي",
 };
+
+export const STORE_WALLET_NUMBER = "01112345678";
+
+/** البنوك المعتمدة في خدمة انستا باي المصرية */
+export const EGYPTIAN_BANKS = [
+  { code: "CIB", name: "البنك التجاري الدولي CIB" },
+  { code: "BMIS", name: "بنك مصر" },
+  { code: "NBE", name: "البنك الأهلي المصري" },
+  { code: "HCB", name: "HSBC مصر" },
+  { code: "QNB", name: "البنك الأهلي قطر الوطني" },
+  { code: "BOD", name: "بنك بلوم مصر" },
+  { code: "NIB", name: "بنك الإسكندرية" },
+  { code: "SAIB", name: "بنك_SAIB (السعودي الألماني)" },
+  { code: "BDC", name: "بنك القاهرة" },
+  { code: "ADF", name: "بنك أبو ظبي الأول" },
+  { code: "AIB", name: "بنك أبو ظبي الإسلامي" },
+  { code: "QIB", name: "بنك قطر الإسلامي" },
+] as const;
+
+export const ORDER_STEPS = [
+  { key: "received", label: "تم الاستلام" },
+  { key: "preparing", label: "قيد التجهيز" },
+  { key: "out", label: "في الطريق" },
+  { key: "delivered", label: "تم التوصيل" },
+] as const;
+
+/** خريطة حالة الطلب لمرحلة التتبع (0..3) */
+export function orderStepIndex(status: string): number {
+  if (status.includes("تم التوصيل")) return 3;
+  if (status.includes("الطريق") || status.includes("خرج")) return 2;
+  return 1; // قيد التجهيز / بانتظار الدفع
+}
+
+export function orderIsPaid(status: string, paymentMethod: string): boolean {
+  if (paymentMethod === "cash") return true;
+  return !status.includes("بانتظار الدفع");
+}

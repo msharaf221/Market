@@ -7,24 +7,39 @@ import { useEffect, useState, useTransition } from "react";
 import {
   Banknote,
   CreditCard,
+  Landmark,
   Leaf,
   Lock,
   MapPin,
   Phone,
+  QrCode,
   ShoppingBasket,
+  Tag,
+  Trash2,
   Truck,
   User,
   Wallet,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "@/components/cart";
-import { DELIVERY_FEES, deliveryFeeFor, formatEGP, FREE_DELIVERY_THRESHOLD } from "@/lib/format";
+import {
+  DELIVERY_FEES,
+  deliveryFeeFor,
+  formatEGP,
+  FREE_DELIVERY_THRESHOLD,
+  STORE_WALLET_NUMBER,
+} from "@/lib/format";
 
 const PAYMENTS = [
   { value: "cash", label: "الدفع عند الاستلام", desc: "كاش أو بالمحفظة للمندوب", icon: Banknote },
-  { value: "card", label: "بطاقة بنكية", desc: "فيزا / ماستركارد / ميزة", icon: CreditCard },
-  { value: "wallet", label: "محفظة إلكترونية", desc: "فودافون كاش وأورانج ماني", icon: Wallet },
+  { value: "card", label: "بطاقة بنكية", desc: "Visa / Mastercard / ميزة", icon: CreditCard },
+  { value: "instapay", label: "انستا باي", desc: "تحويل من تطبيق بنكه", icon: Landmark },
+  { value: "fawry", label: "فوري", desc: "ادفع من أي ماكينة ATM أو منفذ فوري", icon: QrCode },
+  { value: "wallet", label: "محفظة إلكترونية", desc: "فودافون كاش / أورانج ماني", icon: Wallet },
 ] as const;
+
+type AppliedCoupon = { code: string; discountCents: number; description: string };
 
 export function CheckoutForm() {
   const router = useRouter();
@@ -39,12 +54,49 @@ export function CheckoutForm() {
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
   const [payment, setPayment] = useState<string>("cash");
+  const [walletCode, setWalletCode] = useState("");
+  const [couponInput, setCouponInput] = useState("");
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  const [checkingCoupon, setCheckingCoupon] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => setMounted(true), []); // eslint-disable-line react-hooks/set-state-in-effect -- hydration guard
 
   const subtotal = items.reduce((s, i) => s + i.priceCents * i.qty, 0);
-  const delivery = deliveryFeeFor(city, subtotal);
-  const total = subtotal + delivery;
+  const discount = coupon ? Math.min(coupon.discountCents, subtotal) : 0;
+  const delivery = deliveryFeeFor(city, subtotal - discount);
+  const total = Math.max(0, subtotal - discount) + delivery;
+
+  const applyCoupon = async () => {
+    const code = couponInput.trim();
+    if (!code) return;
+    setCheckingCoupon(true);
+    try {
+      const res = await fetch(
+        `/api/coupons?code=${encodeURIComponent(code)}&subtotal=${subtotal}`
+      );
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        setCoupon({ code: data.code, discountCents: data.discountCents, description: data.description });
+        setCouponInput("");
+        toast.success(`تم تطبيق ${data.code} — مبروك!`);
+      } else {
+        toast.error(data.message ?? "الكود مش شغال");
+      }
+    } catch {
+      toast.error("مشكلة في الاتصال — جرب تاني");
+    } finally {
+      setCheckingCoupon(false);
+    }
+  };
+
+  // لو السلة اتغيرت والخصم بقى أكبر من الإجمالي، نلغي الكود (السيرفر بيراجع تاني عند التأكيد)
+  useEffect(() => {
+    if (coupon && coupon.discountCents > subtotal) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- مزامنة حالة مشتقة من بيانات السلة الخارجية
+      setCoupon(null);
+      toast.error("كود الخصم مش شغال على قيمة السلة الجديدة");
+    }
+  }, [subtotal]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!mounted) {
     return (
@@ -84,6 +136,8 @@ export function CheckoutForm() {
           body: JSON.stringify({
             customer: { name, phone, email, city, address, notes },
             paymentMethod: payment,
+            couponCode: coupon?.code ?? "",
+            walletCode: payment === "wallet" ? walletCode : "",
             items: items.map((i) => ({ id: i.id, qty: i.qty })),
           }),
         });
@@ -216,6 +270,50 @@ export function CheckoutForm() {
               </button>
             ))}
           </div>
+
+          {/* تعليمات طريقة الدفع */}
+          {payment === "card" && (
+            <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
+              بعد تأكيد الطلب هتلاقي نموذج الدفع على صفحة الطلب — ادفع بالبطاقة وهنبدأ
+              التجهيز فور تأكيد العملية.
+            </p>
+          )}
+          {payment === "instapay" && (
+            <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
+              بعد تأكيد الطلب هتختار بنكك وتكمل التحويل من تطبيق البنك (انستا باي) —
+              الطلب بيتأكد فور وصول التحويل.
+            </p>
+          )}
+          {payment === "fawry" && (
+            <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
+              بعد تأكيد الطلب هيظهرلك <b>رقم مرجعي فوري</b> — ادفع الإجمالي من أي
+              ماكينة ATM أو منفذ فوري خلال 72 ساعة، وهنبدأ التجهيز فور وصول الدفع.
+            </p>
+          )}
+          {payment === "wallet" && (
+            <div className="mt-4">
+              <label className="mb-2 block text-xs font-bold text-ink/55">
+                حوّل {formatEGP(total)} على رقم المحفظة:
+                <span className="mr-1 font-mono text-forest" dir="ltr">
+                  {STORE_WALLET_NUMBER}
+                </span>{" "}
+                (فودافون كاش / أورانج ماني)
+              </label>
+              <input
+                required
+                value={walletCode}
+                onChange={(e) => setWalletCode(e.target.value)}
+                placeholder="كود التحويل (رسالة الإيصال) *"
+                className="input-base font-mono"
+                dir="ltr"
+                style={{ textAlign: "right" }}
+              />
+              <p className="mt-2 text-[11px] text-ink/45">
+                بنأكد التحويل بالكود قبل بدء التجهيز — ولو فيه أي مشكلة هنتواصل معاك
+                تليفونياً.
+              </p>
+            </div>
+          )}
           <p className="mt-4 flex items-center gap-1.5 text-[11px] text-ink/45">
             <Lock className="size-3.5" />
             بياناتك محمية — هذه نسخة تجريبية ولن يتم خصم أي مبلغ فعلي.
@@ -254,11 +352,71 @@ export function CheckoutForm() {
               ))}
             </ul>
 
+            {/* coupon */}
+            <div className="mt-5 border-t border-dashed border-ink/12 pt-5">
+              {coupon ? (
+                <div className="flex items-center justify-between gap-3 rounded-2xl bg-forest/6 px-4 py-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Tag className="size-4 shrink-0 text-forest" />
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-extrabold text-forest">{coupon.code}</p>
+                      <p className="truncate text-[11px] text-ink/50">{coupon.description}</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setCoupon(null)}
+                    aria-label="إلغاء الكود"
+                    className="grid size-8 shrink-0 place-items-center rounded-full text-ink/40 transition hover:bg-clay/10 hover:text-clay"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center gap-2">
+                    <div className="relative flex-1">
+                      <Tag className="absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink/30" />
+                      <input
+                        value={couponInput}
+                        onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                        placeholder="عندك كود خصم؟ (مثلاً WELCOME10)"
+                        className="input-base pr-10 !py-3 text-[13px] uppercase"
+                        dir="ltr"
+                        style={{ textAlign: "right" }}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={applyCoupon}
+                      disabled={!couponInput.trim() || checkingCoupon}
+                      className="shrink-0 rounded-full border-2 border-forest px-5 py-3 text-[13px] font-bold text-forest transition hover:bg-forest hover:text-white disabled:opacity-40"
+                    >
+                      {checkingCoupon ? "…" : "تطبيق"}
+                    </button>
+                  </div>
+                  <p className="mt-2 text-[11px] text-ink/45">
+                    جرّب: <b className="text-forest">WELCOME10</b> أو{" "}
+                    <b className="text-forest">BALADI50</b>
+                  </p>
+                </>
+              )}
+            </div>
+
             <div className="mt-5 space-y-2.5 border-t border-dashed border-ink/12 pt-5 text-sm">
               <div className="flex justify-between text-ink/60">
                 <span>المجموع الفرعي</span>
                 <span className="font-bold text-ink">{formatEGP(subtotal)}</span>
               </div>
+              {coupon && (
+                <div className="flex justify-between font-bold text-forest">
+                  <span className="flex items-center gap-1.5">
+                    <Tag className="size-3.5" />
+                    خصم {coupon.code}
+                  </span>
+                  <span dir="ltr">- {formatEGP(discount)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-ink/60">
                 <span>التوصيل — {city}</span>
                 <span className={`font-bold ${delivery === 0 ? "text-forest" : "text-ink"}`}>

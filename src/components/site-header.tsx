@@ -28,7 +28,7 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
+    setMenuOpen(false); // eslint-disable-line react-hooks/set-state-in-effect -- إغلاق القائمة عند التنقل
   }, [pathname]);
 
   return (
@@ -100,7 +100,7 @@ export function SiteHeader() {
               <span dir="ltr">19777</span>
             </a>
             <Link
-              href="/products"
+              href="/search"
               aria-label="البحث في المنتجات"
               className="hidden size-11 place-items-center rounded-full border border-ink/10 bg-white text-ink transition hover:border-forest hover:text-forest sm:grid"
             >

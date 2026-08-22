@@ -60,7 +60,13 @@ export const orders = pgTable("orders", {
   city: text("city").notNull(),
   address: text("address").notNull(),
   notes: text("notes"),
-  paymentMethod: text("payment_method").notNull().default("cash"),
+  paymentMethod: text("payment_method").notNull().default("cash"), // cash | fawry | wallet | card | instapay
+  couponCode: text("coupon_code"),
+  discountCents: integer("discount_cents").notNull().default(0),
+  fawryRef: text("fawry_ref"),
+  walletCode: text("wallet_code"),
+  receiptId: text("receipt_id"),
+  paidAt: timestamp("paid_at", { withTimezone: true }),
   subtotalCents: integer("subtotal_cents").notNull(),
   deliveryCents: integer("delivery_cents").notNull(),
   totalCents: integer("total_cents").notNull(),
@@ -68,6 +74,19 @@ export const orders = pgTable("orders", {
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
+});
+
+export const coupons = pgTable("coupons", {
+  id: serial("id").primaryKey(),
+  code: text("code").notNull().unique(),
+  description: text("description").notNull().default(""),
+  discountType: text("discount_type").notNull().default("percent"), // percent | fixed
+  discountValue: integer("discount_value").notNull(), // percent 1..100 | EGP cents
+  minOrderCents: integer("min_order_cents").notNull().default(0),
+  maxUses: integer("max_uses"),
+  usedCount: integer("used_count").notNull().default(0),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  isActive: boolean("is_active").notNull().default(true),
 });
 
 export const orderItems = pgTable("order_items", {
@@ -81,6 +100,21 @@ export const orderItems = pgTable("order_items", {
   image: text("image").notNull().default(""),
   priceCents: integer("price_cents").notNull(),
   qty: integer("qty").notNull(),
+});
+
+export const notifications = pgTable("notifications", {
+  id: serial("id").primaryKey(),
+  type: text("type").notNull(), // order_created | payment_confirmed | status_updated
+  channel: text("channel").notNull(), // email | whatsapp
+  recipient: text("recipient").notNull(), // phone or email
+  subject: text("subject").notNull().default(""),
+  body: text("body").notNull().default(""),
+  waLink: text("wa_link"),
+  orderNumber: text("order_number"),
+  status: text("status").notNull().default("simulated"), // simulated | sent | failed
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });
 
 export type Category = typeof categories.$inferSelect;
