@@ -26,7 +26,7 @@ export default async function AdminProductsPage({
         </div>
         <Link
           href="/admin/products/new"
-          className="flex items-center gap-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-6 py-3 text-sm font-bold text-[#04140e] transition hover:brightness-110"
+          className="flex items-center gap-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-6 py-3 text-sm font-bold text-white transition hover:brightness-110"
         >
           <Plus className="size-4.5" />
           إضافة منتج
@@ -45,18 +45,18 @@ export default async function AdminProductsPage({
       </form>
 
       {items.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-white/10 bg-cream/70 py-20 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-black/10 bg-cream/70 py-20 text-center">
           <span className="grid size-16 place-items-center rounded-full bg-elevated text-forest/50">
             <Package className="size-8" strokeWidth={1.5} />
           </span>
           <p className="font-display text-lg font-bold">مفيش منتجات بالبحث ده</p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-3xl border border-white/[0.07] bg-surface shadow-sm">
+        <div className="overflow-hidden rounded-3xl border border-black/[0.08] bg-surface shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-right text-sm">
               <thead>
-                <tr className="border-b border-white/[0.07] bg-surface/50 text-[12px] text-muted">
+                <tr className="border-b border-black/[0.08] bg-surface/50 text-[12px] text-muted">
                   <th className="px-5 py-3 font-bold">المنتج</th>
                   <th className="px-4 py-3 font-bold">الفئة</th>
                   <th className="px-4 py-3 font-bold">السعر</th>

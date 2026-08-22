@@ -21,7 +21,7 @@ export function ReviewForm({
 
   return (
     <form
-      className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8"
+      className="rounded-3xl border border-black/[0.08] bg-surface p-6 shadow-sm sm:p-8"
       onSubmit={(e) => {
         e.preventDefault();
         if (author.trim().length < 2) {
@@ -74,7 +74,7 @@ export function ReviewForm({
               className={`size-7 ${
                 i <= (hover || rating)
                   ? "fill-saffron text-saffron"
-                  : "fill-white/10 text-white/10"
+                  : "fill-black/10 text-black/10"
               } transition-colors`}
               strokeWidth={1}
             />
@@ -105,7 +105,7 @@ export function ReviewForm({
       <button
         type="submit"
         disabled={pending}
-        className="mt-5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-3.5 text-sm font-bold text-[#04140e] transition hover:brightness-110 disabled:opacity-50"
+        className="mt-5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-3.5 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-50"
       >
         {pending ? "جاري النشر…" : "انشر التقييم"}
       </button>

@@ -85,7 +85,7 @@ export default async function ProductPage({
             {product.category && (
               <Link
                 href={`/products?category=${product.category.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-forest/8 px-3.5 py-1.5 text-xs font-bold text-forest transition hover:bg-forest hover:text-[#04140e]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-forest/8 px-3.5 py-1.5 text-xs font-bold text-forest transition hover:bg-forest hover:text-white"
               >
                 {product.category.name}
               </Link>
@@ -105,7 +105,7 @@ export default async function ProductPage({
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="mt-6 flex flex-wrap items-end gap-3 border-y border-white/[0.07] py-5">
+            <div className="mt-6 flex flex-wrap items-end gap-3 border-y border-black/[0.08] py-5">
               <p className="font-display text-4xl font-extrabold text-forest">
                 {formatEGP(product.priceCents)}
               </p>
@@ -147,7 +147,7 @@ export default async function ProductPage({
               ].map((f) => (
                 <div
                   key={f.label}
-                  className="flex flex-col items-center gap-2 rounded-2xl border border-white/[0.07] bg-surface p-4 text-center"
+                  className="flex flex-col items-center gap-2 rounded-2xl border border-black/[0.08] bg-surface p-4 text-center"
                 >
                   <f.icon className="size-5 text-forest" strokeWidth={1.8} />
                   <span className="text-[11px] font-semibold leading-4 text-muted">
@@ -159,12 +159,12 @@ export default async function ProductPage({
           </Reveal>
 
           <Reveal delay={0.22}>
-            <div className="mt-8 rounded-3xl border border-white/[0.07] bg-elevated/50 p-6">
+            <div className="mt-8 rounded-3xl border border-black/[0.08] bg-elevated/50 p-6">
               <h3 className="font-display text-base font-bold text-ink">الوصف</h3>
               <p className="mt-3 text-[15px] leading-8 text-muted">
                 {product.description}
               </p>
-              <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/[0.07] pt-5 text-sm sm:grid-cols-3">
+              <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-black/[0.08] pt-5 text-sm sm:grid-cols-3">
                 <div>
                   <dt className="text-muted">الوحدة</dt>
                   <dd className="mt-0.5 font-bold">{product.unit}</dd>
@@ -203,7 +203,7 @@ export default async function ProductPage({
           {/* summary + form */}
           <div className="space-y-6 lg:col-span-5">
             <Reveal>
-              <div className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8">
+              <div className="rounded-3xl border border-black/[0.08] bg-surface p-6 shadow-sm sm:p-8">
                 <div className="flex items-center gap-5">
                   <p className="font-display text-6xl font-extrabold text-ink">
                     {product.avgRating}
@@ -219,7 +219,7 @@ export default async function ProductPage({
                   {dist.map((d) => (
                     <div key={d.star} className="flex items-center gap-3 text-sm">
                       <span className="w-8 shrink-0 font-bold text-muted">{d.star} ★</span>
-                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/5">
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-black/[0.035]">
                         <div
                           className="h-full rounded-full bg-saffron transition-all"
                           style={{
@@ -249,7 +249,7 @@ export default async function ProductPage({
             <ul className="space-y-4">
               {reviewsList.map((r, i) => (
                 <Reveal key={r.id} delay={(i % 4) * 0.06}>
-                  <li className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm">
+                  <li className="rounded-3xl border border-black/[0.08] bg-surface p-6 shadow-sm">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-center gap-3">
                         <span className="grid size-11 place-items-center rounded-full bg-forest/10 font-display text-base font-bold text-forest">
@@ -269,7 +269,7 @@ export default async function ProductPage({
                 </Reveal>
               ))}
               {reviewsList.length === 0 && (
-                <li className="rounded-3xl border border-dashed border-white/10 bg-cream/70 p-10 text-center text-sm text-muted">
+                <li className="rounded-3xl border border-dashed border-black/10 bg-cream/70 p-10 text-center text-sm text-muted">
                   كن أول من يقيّم هذا المنتج — رأيك يهمنا.
                 </li>
               )}

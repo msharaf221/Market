@@ -25,7 +25,7 @@ export function ProductCard({
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 320, damping: 26 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-surface shadow-[0_8px_30px_-18px_rgb(0_0_0/0.7)] transition-colors hover:border-forest/35"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-[0_10px_30px_-22px_rgb(18_48_27/0.35)] transition-colors hover:border-forest/35 hover:shadow-[0_16px_36px_-22px_rgb(18_48_27/0.4)]"
     >
       <Link href={`/products/${product.slug}`} className="relative block">
         <div className="relative aspect-square overflow-hidden bg-elevated">
@@ -37,7 +37,7 @@ export function ProductCard({
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cream/80 via-transparent to-transparent opacity-80" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/20 via-transparent to-transparent" />
         </div>
 
         <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5">
@@ -47,7 +47,7 @@ export function ProductCard({
             </span>
           )}
           {product.badge && !discount && (
-            <span className="rounded-full bg-forest/95 px-2.5 py-1 text-[11px] font-bold text-[#04140e] shadow-lg shadow-forest/25">
+            <span className="rounded-full bg-forest/95 px-2.5 py-1 text-[11px] font-bold text-white shadow-lg shadow-forest/25">
               {product.badge}
             </span>
           )}
@@ -55,7 +55,7 @@ export function ProductCard({
 
         {outOfStock && (
           <div className="absolute inset-0 grid place-items-center bg-cream/70 backdrop-blur-[2px]">
-            <span className="rounded-full border border-white/15 bg-elevated px-4 py-1.5 text-xs font-bold text-ink">
+            <span className="rounded-full border border-black/15 bg-elevated px-4 py-1.5 text-xs font-bold text-ink">
               نفدت الكمية
             </span>
           </div>
@@ -67,13 +67,13 @@ export function ProductCard({
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         <div className="flex items-center gap-2">
           <RatingStars rating={product.avgRating} className="size-3.5" />
           <span className="text-[11px] text-muted">({product.reviewCount})</span>
         </div>
         <Link href={`/products/${product.slug}`} className="mt-1.5">
-          <h3 className="font-display text-[15px] font-bold leading-snug text-ink transition-colors group-hover:text-moss sm:text-base">
+          <h3 className="font-display text-[13px] font-bold leading-snug text-ink transition-colors group-hover:text-moss sm:text-base">
             {product.name}
           </h3>
         </Link>
@@ -106,7 +106,7 @@ export function ProductCard({
               });
             }}
             aria-label={`أضف ${product.name} إلى السلة`}
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-forest to-forest-deep text-[#04140e] shadow-[0_8px_20px_-8px_rgb(16_185_129/0.7)] transition hover:brightness-110 active:scale-90 disabled:cursor-not-allowed disabled:from-elevated disabled:to-elevated disabled:text-muted disabled:shadow-none"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-forest to-forest-deep text-white shadow-[0_8px_20px_-8px_rgb(16_185_129/0.7)] transition hover:brightness-110 active:scale-90 disabled:cursor-not-allowed disabled:from-elevated disabled:to-elevated disabled:text-muted disabled:shadow-none"
           >
             {outOfStock ? (
               <ShoppingBag className="size-4.5" strokeWidth={2} />

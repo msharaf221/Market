@@ -35,7 +35,7 @@ export function SearchBox() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="إيه اللي ناوي تشتريه؟ خضار، عسل، عيش سخن…"
-          className="w-full rounded-full border-2 border-white/10 bg-surface py-5 pl-6 pr-14 text-base font-semibold shadow-[0_24px_60px_-24px_rgb(27_26_21/0.35)] outline-none transition placeholder:font-normal placeholder:text-muted focus:border-forest"
+          className="w-full rounded-full border-2 border-black/10 bg-surface py-5 pl-6 pr-14 text-base font-semibold shadow-[0_24px_60px_-24px_rgb(27_26_21/0.35)] outline-none transition placeholder:font-normal placeholder:text-muted focus:border-forest"
         />
       </div>
       <div className="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-2">
@@ -46,8 +46,8 @@ export function SearchBox() {
             onClick={() => setQ(s)}
             className={`rounded-full border px-4 py-1.5 text-xs font-bold transition ${
               q === s
-                ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-[#04140e]"
-                : "border-white/10 bg-surface text-muted hover:border-forest/40 hover:text-forest"
+                ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-white"
+                : "border-black/10 bg-surface text-muted hover:border-forest/40 hover:text-forest"
             }`}
           >
             {s}

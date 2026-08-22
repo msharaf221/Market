@@ -15,7 +15,7 @@ export function RatingStars({
           className={`${className} ${
             i <= Math.round(rating)
               ? "fill-saffron text-saffron"
-              : "fill-white/10 text-white/10"
+              : "fill-black/10 text-black/10"
           }`}
           strokeWidth={1}
         />

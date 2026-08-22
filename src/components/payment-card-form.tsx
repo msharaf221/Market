@@ -136,7 +136,7 @@ export function PaymentCardForm({
       <button
         type="submit"
         disabled={pending}
-        className="mt-6 w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-[#04140e] shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+        className="mt-6 w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
       >
         {pending ? "جاري إتمام الدفع…" : `ادفع ${formatEGP(totalCents)} بأمان`}
       </button>

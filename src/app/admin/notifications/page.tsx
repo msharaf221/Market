@@ -23,7 +23,7 @@ export default async function AdminNotificationsPage() {
       </div>
 
       {items.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-white/10 bg-cream/70 py-20 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-black/10 bg-cream/70 py-20 text-center">
           <span className="grid size-16 place-items-center rounded-full bg-elevated text-forest/50">
             <BellOff className="size-8" strokeWidth={1.5} />
           </span>
@@ -36,7 +36,7 @@ export default async function AdminNotificationsPage() {
       ) : (
         <div className="space-y-3">
           {items.map((n) => (
-            <article key={n.id} className="flex items-start gap-4 rounded-3xl border border-white/[0.07] bg-surface p-5 shadow-sm">
+            <article key={n.id} className="flex items-start gap-4 rounded-3xl border border-black/[0.08] bg-surface p-5 shadow-sm">
               <span
                 className={`grid size-11 shrink-0 place-items-center rounded-2xl ${
                   n.channel === "whatsapp" ? "bg-forest/10 text-forest" : "bg-saffron/15 text-honey"
@@ -83,7 +83,7 @@ export default async function AdminNotificationsPage() {
                     href={n.waLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-4 py-2 text-[12px] font-bold text-[#04140e] transition hover:brightness-110"
+                    className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-4 py-2 text-[12px] font-bold text-white transition hover:brightness-110"
                   >
                     <ExternalLink className="size-3.5" />
                     فتح في واتساب
@@ -98,7 +98,7 @@ export default async function AdminNotificationsPage() {
       {items.length === 0 && (
         <Link
           href="/products"
-          className="mx-auto block rounded-full bg-gradient-to-br from-forest to-forest-deep px-7 py-3 text-sm font-bold text-[#04140e] transition hover:brightness-110"
+          className="mx-auto block rounded-full bg-gradient-to-br from-forest to-forest-deep px-7 py-3 text-sm font-bold text-white transition hover:brightness-110"
         >
           اطلب دلوقتي من المتجر
         </Link>

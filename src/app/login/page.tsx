@@ -8,9 +8,9 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm">
-        <div className="rounded-3xl border border-white/10 bg-surface p-8 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)]">
+        <div className="rounded-3xl border border-black/10 bg-surface p-8 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)]">
           <div className="text-center">
-            <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-forest to-forest-deep text-[#04140e] shadow-[0_12px_32px_-10px_rgb(16_185_129/0.55)]">
+            <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-forest to-forest-deep text-white shadow-[0_12px_32px_-10px_rgb(16_185_129/0.55)]">
               <ShoppingBag className="size-7" strokeWidth={2} />
             </span>
             <h1 className="mt-4 font-display text-2xl font-extrabold text-ink">

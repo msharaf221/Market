@@ -28,7 +28,7 @@ export function BuyBox({
     <div className="mt-7 space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         {/* qty stepper */}
-        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-surface px-1.5 py-1.5">
+        <div className="flex items-center gap-1 rounded-full border border-black/10 bg-surface px-1.5 py-1.5">
           <button
             onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
             disabled={outOfStock || qty >= maxQty}
@@ -72,7 +72,7 @@ export function BuyBox({
           className={`flex flex-1 items-center justify-center gap-2 rounded-full py-4 text-base font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-elevated disabled:text-muted disabled:shadow-none disabled:from-elevated disabled:to-elevated ${
             added
               ? "bg-clay text-white shadow-[0_12px_30px_-10px_rgb(244_63_94/0.45)]"
-              : "bg-gradient-to-br from-forest to-forest-deep text-[#04140e] shadow-[0_12px_30px_-10px_rgb(16_185_129/0.55)] hover:brightness-110"
+              : "bg-gradient-to-br from-forest to-forest-deep text-white shadow-[0_12px_30px_-10px_rgb(16_185_129/0.55)] hover:brightness-110"
           }`}
         >
           {outOfStock ? (

@@ -17,7 +17,7 @@ export function ProductGallery({
 
   return (
     <div className="lg:sticky lg:top-28">
-      <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-white/[0.07] bg-elevated shadow-[0_20px_60px_-30px_rgb(27_26_21/0.3)]">
+      <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-black/[0.08] bg-elevated shadow-[0_20px_60px_-30px_rgb(27_26_21/0.3)]">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}

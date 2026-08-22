@@ -117,7 +117,7 @@ export default async function SuccessPage({
         </Reveal>
       ) : (
         <Reveal delay={0.12}>
-          <div className="mt-10 rounded-3xl border border-dashed border-white/10 bg-surface/70 p-10 text-center text-sm text-muted">
+          <div className="mt-10 rounded-3xl border border-dashed border-black/10 bg-surface/70 p-10 text-center text-sm text-muted">
             تم تأكيد طلبك بنجاح — لم نتمكن من عرض التفاصيل الآن، لكن لا تقلق، طلبك في
             أيدٍ أمينة.
           </div>
@@ -128,7 +128,7 @@ export default async function SuccessPage({
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href={`/track?q=${o ?? ""}`}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-4 text-sm font-bold text-[#04140e] transition hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-4 text-sm font-bold text-white transition hover:brightness-110"
           >
             <Navigation className="size-4.5" />
             تتبع طلبك
@@ -156,7 +156,7 @@ export default async function SuccessPage({
           )}
           <Link
             href="/products"
-            className="rounded-full border-2 border-white/10 bg-surface px-8 py-[14px] text-sm font-bold text-espresso transition hover:border-forest hover:text-forest"
+            className="rounded-full border-2 border-black/10 bg-surface px-8 py-[14px] text-sm font-bold text-espresso transition hover:border-forest hover:text-forest"
           >
             متابعة التسوق
           </Link>

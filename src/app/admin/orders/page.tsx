@@ -23,7 +23,7 @@ const FILTERS: { key: OrderStatusFilter; label: string }[] = [
 function statusTone(s: string) {
   if (s.includes("بانتظار الدفع")) return "bg-clay/10 text-clay";
   if (s.includes("تم التوصيل")) return "bg-forest/10 text-forest";
-  if (s.includes("ملغي")) return "bg-white/5 text-muted";
+  if (s.includes("ملغي")) return "bg-black/[0.035] text-muted";
   if (s.includes("الطريق")) return "bg-saffron/15 text-honey";
   return "bg-elevated text-muted";
 }
@@ -59,12 +59,12 @@ export default async function AdminOrdersPage({
             href={f.key === "all" ? "/admin/orders" : `/admin/orders?status=${f.key}`}
             className={`rounded-full border px-4 py-2 text-[13px] font-bold transition ${
               filterKey === f.key
-                ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-[#04140e]"
-                : "border-white/10 bg-surface text-muted hover:border-forest/40"
+                ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-white"
+                : "border-black/10 bg-surface text-muted hover:border-forest/40"
             }`}
           >
             {f.label}
-            <span className={`mr-1.5 text-[11px] ${filterKey === f.key ? "text-[#04140e]/70" : "text-muted"}`}>
+            <span className={`mr-1.5 text-[11px] ${filterKey === f.key ? "text-white/70" : "text-muted"}`}>
               {counts[f.key] ?? 0}
             </span>
           </Link>
@@ -72,7 +72,7 @@ export default async function AdminOrdersPage({
       </div>
 
       {orders.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-white/10 bg-cream/70 py-20 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-black/10 bg-cream/70 py-20 text-center">
           <span className="grid size-16 place-items-center rounded-full bg-elevated text-forest/50">
             <ClipboardList className="size-8" strokeWidth={1.5} />
           </span>
@@ -82,7 +82,7 @@ export default async function AdminOrdersPage({
       ) : (
         <div className="space-y-4">
           {orders.map((o) => (
-            <article key={o.id} className="rounded-3xl border border-white/[0.07] bg-surface p-5 shadow-sm sm:p-6">
+            <article key={o.id} className="rounded-3xl border border-black/[0.08] bg-surface p-5 shadow-sm sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 {/* identity */}
                 <div className="flex items-center gap-3">
@@ -186,7 +186,7 @@ export default async function AdminOrdersPage({
               </div>
 
               {/* actions */}
-              <div className="mt-4 border-t border-dashed border-white/10 pt-4">
+              <div className="mt-4 border-t border-dashed border-black/10 pt-4">
                 <OrderActions id={o.id} status={o.status} />
               </div>
             </article>

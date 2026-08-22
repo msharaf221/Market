@@ -12,7 +12,7 @@ export function PaymentDone({
 }) {
   return (
     <div className="rounded-3xl border-2 border-forest/25 bg-forest/5 p-6 text-center sm:p-8">
-      <span className="mx-auto grid size-16 place-items-center rounded-full bg-gradient-to-br from-forest to-forest-deep text-[#04140e]">
+      <span className="mx-auto grid size-16 place-items-center rounded-full bg-gradient-to-br from-forest to-forest-deep text-white">
         <CheckCircle2 className="size-8" strokeWidth={1.8} />
       </span>
       <h3 className="mt-4 font-display text-xl font-extrabold text-ink">

@@ -49,12 +49,12 @@ export function LoginForm({ demo }: { demo: boolean }) {
       <button
         type="submit"
         disabled={pending || !password}
-        className="w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-[#04140e] shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-50"
+        className="w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-50"
       >
         {pending ? "جاري التحقق…" : "دخول اللوحة"}
       </button>
       {demo && (
-        <p className="rounded-xl border border-white/8 bg-elevated px-4 py-3 text-center text-[12px] font-semibold text-muted">
+        <p className="rounded-xl border border-black/[0.08] bg-elevated px-4 py-3 text-center text-[12px] font-semibold text-muted">
           وضع تجريبي — كلمة المرور:{" "}
           <b className="font-mono text-ink" dir="ltr">
             admin123

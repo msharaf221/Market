@@ -118,7 +118,7 @@ export function CheckoutForm() {
         </p>
         <Link
           href="/products"
-          className="mt-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-4 text-sm font-bold text-[#04140e] transition hover:brightness-110"
+          className="mt-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-4 text-sm font-bold text-white transition hover:brightness-110"
         >
           ابدأ التسوق
         </Link>
@@ -160,7 +160,7 @@ export function CheckoutForm() {
       {/* ------- form side ------- */}
       <div className="space-y-6 lg:col-span-7">
         {/* delivery info */}
-        <section className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8">
+        <section className="rounded-3xl border border-black/[0.08] bg-surface p-6 shadow-sm sm:p-8">
           <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">
             <span className="grid size-9 place-items-center rounded-full bg-forest/10 text-forest">
               <Truck className="size-4.5" />
@@ -239,7 +239,7 @@ export function CheckoutForm() {
         </section>
 
         {/* payment */}
-        <section className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8">
+        <section className="rounded-3xl border border-black/[0.08] bg-surface p-6 shadow-sm sm:p-8">
           <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">
             <span className="grid size-9 place-items-center rounded-full bg-forest/10 text-forest">
               <CreditCard className="size-4.5" />
@@ -255,12 +255,12 @@ export function CheckoutForm() {
                 className={`flex flex-col items-start gap-2 rounded-2xl border-2 p-4 text-right transition ${
                   payment === p.value
                     ? "border-forest bg-forest/5 shadow-[0_8px_20px_-10px_rgb(16_185_129/0.35)]"
-                    : "border-white/10 hover:border-white/20"
+                    : "border-black/10 hover:border-black/20"
                 }`}
               >
                 <span
                   className={`grid size-10 place-items-center rounded-full transition ${
-                    payment === p.value ? "bg-gradient-to-br from-forest to-forest-deep text-[#04140e]" : "bg-white/10 text-muted"
+                    payment === p.value ? "bg-gradient-to-br from-forest to-forest-deep text-white" : "bg-black/[0.05] text-muted"
                   }`}
                 >
                   <p.icon className="size-5" strokeWidth={1.8} />
@@ -324,7 +324,7 @@ export function CheckoutForm() {
       {/* ------- summary side ------- */}
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
-          <section className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8">
+          <section className="rounded-3xl border border-black/[0.08] bg-surface p-6 shadow-sm sm:p-8">
             <h2 className="flex items-center justify-between font-display text-lg font-bold text-ink">
               ملخص الطلب
               <span className="rounded-full bg-elevated px-3 py-1 text-xs font-bold text-muted">
@@ -353,7 +353,7 @@ export function CheckoutForm() {
             </ul>
 
             {/* coupon */}
-            <div className="mt-5 border-t border-dashed border-white/10 pt-5">
+            <div className="mt-5 border-t border-dashed border-black/10 pt-5">
               {coupon ? (
                 <div className="flex items-center justify-between gap-3 rounded-2xl bg-forest/6 px-4 py-3">
                   <div className="flex min-w-0 items-center gap-2">
@@ -390,7 +390,7 @@ export function CheckoutForm() {
                       type="button"
                       onClick={applyCoupon}
                       disabled={!couponInput.trim() || checkingCoupon}
-                      className="shrink-0 rounded-full border-2 border-forest px-5 py-3 text-[13px] font-bold text-forest transition hover:bg-forest hover:text-[#04140e] disabled:opacity-40"
+                      className="shrink-0 rounded-full border-2 border-forest px-5 py-3 text-[13px] font-bold text-forest transition hover:bg-forest hover:text-white disabled:opacity-40"
                     >
                       {checkingCoupon ? "…" : "تطبيق"}
                     </button>
@@ -403,7 +403,7 @@ export function CheckoutForm() {
               )}
             </div>
 
-            <div className="mt-5 space-y-2.5 border-t border-dashed border-white/10 pt-5 text-sm">
+            <div className="mt-5 space-y-2.5 border-t border-dashed border-black/10 pt-5 text-sm">
               <div className="flex justify-between text-muted">
                 <span>المجموع الفرعي</span>
                 <span className="font-bold text-ink">{formatEGP(subtotal)}</span>
@@ -429,7 +429,7 @@ export function CheckoutForm() {
                   أضف {formatEGP(FREE_DELIVERY_THRESHOLD - subtotal)} وخد توصيل مجاني
                 </p>
               )}
-              <div className="flex items-center justify-between border-t border-white/10 pt-3">
+              <div className="flex items-center justify-between border-t border-black/10 pt-3">
                 <span className="font-display text-base font-bold">الإجمالي</span>
                 <span className="font-display text-2xl font-extrabold text-forest">
                   {formatEGP(total)}
@@ -440,7 +440,7 @@ export function CheckoutForm() {
             <button
               type="submit"
               disabled={pending}
-              className="mt-6 w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4.5 text-base font-bold text-[#04140e] shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+              className="mt-6 w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4.5 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
             >
               {pending ? "جاري تأكيد الطلب…" : `تأكيد الطلب — ${formatEGP(total)}`}
             </button>

@@ -15,7 +15,7 @@ const LINKS = [
 export function AdminNav() {
   const pathname = usePathname();
   return (
-    <nav className="border-b border-white/8 bg-sand/50">
+    <nav className="border-b border-black/[0.08] bg-sand/50">
       <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6">
         {LINKS.map((l) => {
           const active = l.href === "/admin" ? pathname === "/admin" : pathname.startsWith(l.href);

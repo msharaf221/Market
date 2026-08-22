@@ -28,7 +28,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           <ProductDelete id={product.id} name={product.name} />
           <Link
             href="/products"
-            className="rounded-full border-2 border-white/10 bg-surface px-5 py-2.5 text-[13px] font-bold text-muted transition hover:border-forest hover:text-forest"
+            className="rounded-full border-2 border-black/10 bg-surface px-5 py-2.5 text-[13px] font-bold text-muted transition hover:border-forest hover:text-forest"
           >
             عرض في المتجر
           </Link>

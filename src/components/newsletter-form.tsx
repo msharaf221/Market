@@ -9,7 +9,7 @@ export function NewsletterForm() {
 
   return (
     <form
-      className="mx-auto mt-8 flex w-full max-w-md items-center gap-2 rounded-full border border-white/12 bg-cream/60 p-1.5 backdrop-blur"
+      className="mx-auto mt-8 flex w-full max-w-md items-center gap-2 rounded-full border border-black/[0.12] bg-cream/60 p-1.5 backdrop-blur"
       onSubmit={(e) => {
         e.preventDefault();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -35,7 +35,7 @@ export function NewsletterForm() {
       />
       <button
         type="submit"
-        className="flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-5 py-2.5 text-sm font-bold text-[#04140e] transition hover:brightness-110"
+        className="flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
       >
         اشترك
         <Send className="size-4" />

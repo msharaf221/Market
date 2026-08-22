@@ -42,23 +42,24 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl" className={cn("dark font-sans", geist.variable)}>
+    <html lang="ar" dir="rtl" className={cn("font-sans", geist.variable)}>
       <body className="grain min-h-screen bg-cream text-ink antialiased">
         <SiteHeader />
         <main className="min-h-[60vh]">{children}</main>
         <SiteFooter />
         <CartDrawer />
         <Toaster
-          theme="dark"
+          theme="light"
           position="bottom-center"
           dir="rtl"
           toastOptions={{
             style: {
               fontFamily: "var(--font-body)",
               borderRadius: "14px",
-              background: "#12151e",
-              border: "1px solid rgba(255,255,255,0.1)",
-              color: "#f3f4f6",
+              background: "#ffffff",
+              border: "1px solid rgba(23,35,26,0.1)",
+              color: "#17231a",
+              boxShadow: "0 16px 40px -20px rgba(18,48,27,0.3)",
             },
           }}
         />

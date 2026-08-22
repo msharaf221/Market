@@ -28,7 +28,7 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
   const paid = orderIsPaid(order.status, order.paymentMethod);
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-white/[0.07] bg-surface shadow-[0_20px_60px_-30px_rgb(27_26_21/0.25)]">
+    <article className="overflow-hidden rounded-3xl border border-black/[0.08] bg-surface shadow-[0_20px_60px_-30px_rgb(27_26_21/0.25)]">
       {/* header band */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-6 py-5 text-ink sm:px-8">
         <div>
@@ -99,7 +99,7 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
       )}
 
       {/* timeline */}
-      <div className="border-b border-white/[0.07] px-6 py-6 sm:px-8">
+      <div className="border-b border-black/[0.08] px-6 py-6 sm:px-8">
         <div className="flex items-center justify-between">
           {ORDER_STEPS.map((s, i) => {
             const Icon = STEP_ICONS[i];
@@ -110,8 +110,8 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
                   <span
                     className={`grid size-10 place-items-center rounded-full border-2 ${
                       active
-                        ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-[#04140e]"
-                        : "border-white/10 bg-surface text-muted"
+                        ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-white"
+                        : "border-black/10 bg-surface text-muted"
                     }`}
                   >
                     <Icon className="size-4.5" />
@@ -125,7 +125,7 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
                   </span>
                 </div>
                 {i < ORDER_STEPS.length - 1 && (
-                  <span className="mx-1 mb-5 h-0.5 flex-1 rounded-full bg-white/10 sm:mx-2" />
+                  <span className="mx-1 mb-5 h-0.5 flex-1 rounded-full bg-black/[0.05] sm:mx-2" />
                 )}
               </div>
             );
@@ -164,7 +164,7 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
       </ul>
 
       {/* totals */}
-      <div className="space-y-2 border-t border-white/[0.07] bg-surface/50 px-6 py-5 text-sm sm:px-8">
+      <div className="space-y-2 border-t border-black/[0.08] bg-surface/50 px-6 py-5 text-sm sm:px-8">
         <div className="flex justify-between text-muted">
           <span>المجموع الفرعي</span>
           <span>{formatEGP(order.subtotalCents)}</span>
@@ -182,14 +182,14 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
           <span>التوصيل</span>
           <span>{order.deliveryCents === 0 ? "مجاني" : formatEGP(order.deliveryCents)}</span>
         </div>
-        <div className="flex justify-between border-t border-white/10 pt-3 font-display text-base font-extrabold text-ink">
+        <div className="flex justify-between border-t border-black/10 pt-3 font-display text-base font-extrabold text-ink">
           <span>الإجمالي</span>
           <span>{formatEGP(order.totalCents)}</span>
         </div>
       </div>
 
       {/* address */}
-      <div className="flex flex-wrap gap-x-10 gap-y-4 border-t border-white/[0.07] px-6 py-5 text-sm sm:px-8">
+      <div className="flex flex-wrap gap-x-10 gap-y-4 border-t border-black/[0.08] px-6 py-5 text-sm sm:px-8">
         <p className="flex items-start gap-2 text-muted">
           <MapPin className="mt-0.5 size-4 shrink-0 text-forest" />
           <span>

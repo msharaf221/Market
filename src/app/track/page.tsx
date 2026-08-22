@@ -42,7 +42,7 @@ export default async function TrackPage({
       {searched && (
         <Reveal delay={0.1}>
           {result!.orders.length === 0 ? (
-            <div className="mt-12 flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-white/10 bg-surface/70 py-20 text-center">
+            <div className="mt-12 flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-black/10 bg-surface/70 py-20 text-center">
               <span className="grid size-20 place-items-center rounded-full bg-elevated text-forest/50">
                 <SearchX className="size-9" strokeWidth={1.5} />
               </span>
@@ -58,7 +58,7 @@ export default async function TrackPage({
               </p>
               <Link
                 href="/products"
-                className="mt-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-7 py-3 text-sm font-bold text-[#04140e] transition hover:brightness-110"
+                className="mt-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-7 py-3 text-sm font-bold text-white transition hover:brightness-110"
               >
                 تسوق دلوقتي
               </Link>

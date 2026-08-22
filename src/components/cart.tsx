@@ -93,11 +93,11 @@ export function CartButton({ className = "" }: { className?: string }) {
     <button
       onClick={open}
       aria-label="فتح سلة التسوق"
-      className={`relative grid size-10 place-items-center rounded-full border border-white/10 bg-surface/[0.04] text-ink transition hover:border-forest/40 hover:bg-forest/10 ${className}`}
+      className={`relative grid size-10 place-items-center rounded-full border border-black/10 bg-surface text-ink transition hover:border-forest/40 hover:bg-forest/10 ${className}`}
     >
       <ShoppingBag className="size-4.5" strokeWidth={1.9} />
       {mounted && count > 0 && (
-        <span className="absolute -top-1 -left-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-gradient-to-br from-forest to-forest-deep px-1 text-[11px] font-bold text-[#04140e] shadow-[0_0_12px_rgb(16_185_129/0.55)]">
+        <span className="absolute -top-1 -left-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-gradient-to-br from-forest to-forest-deep px-1 text-[11px] font-bold text-white shadow-[0_0_12px_rgb(16_185_129/0.55)]">
           {count}
         </span>
       )}
@@ -127,18 +127,18 @@ export function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/35 backdrop-blur-sm"
           />
           <motion.aside
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ type: "spring", damping: 32, stiffness: 320 }}
-            className="absolute inset-y-0 left-0 flex w-full max-w-md flex-col border-l border-white/10 bg-elevated shadow-2xl"
+            className="absolute inset-y-0 left-0 flex w-full max-w-md flex-col border-l border-black/10 bg-elevated shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/8 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-black/[0.08] px-5 py-4">
               <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-forest to-forest-deep text-[#04140e]">
+                <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-forest to-forest-deep text-white">
                   <ShoppingBag className="size-5" strokeWidth={1.9} />
                 </span>
                 <div>
@@ -153,14 +153,14 @@ export function CartDrawer() {
               <button
                 onClick={close}
                 aria-label="إغلاق السلة"
-                className="grid size-10 place-items-center rounded-full border border-white/10 text-espresso transition hover:brightness-110/5 hover:text-ink"
+                className="grid size-10 place-items-center rounded-full border border-black/10 text-espresso transition hover:bg-black/[0.04] hover:text-ink"
               >
                 <X className="size-5" />
               </button>
             </div>
 
             {items.length > 0 && (
-              <div className="border-b border-white/8 bg-surface/60 px-5 py-4">
+              <div className="border-b border-black/[0.08] bg-surface/60 px-5 py-4">
                 <div className="mb-2 flex items-center gap-2 text-[13px] font-medium text-moss">
                   <Truck className="size-4" />
                   {remaining > 0 ? (
@@ -172,7 +172,7 @@ export function CartDrawer() {
                     <span>مبروك! توصيلك مجاني لهذا الطلب ✨</span>
                   )}
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                <div className="h-1.5 overflow-hidden rounded-full bg-black/[0.04]">
                   <motion.div
                     className="h-full rounded-full bg-gradient-to-l from-forest to-saffron"
                     animate={{ width: `${progress}%` }}
@@ -185,7 +185,7 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-5 py-4">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
-                  <span className="grid size-20 place-items-center rounded-2xl border border-white/10 bg-surface text-muted">
+                  <span className="grid size-20 place-items-center rounded-2xl border border-black/10 bg-surface text-muted">
                     <ShoppingBag className="size-9" strokeWidth={1.5} />
                   </span>
                   <p className="font-display text-xl font-bold text-ink">
@@ -212,7 +212,7 @@ export function CartDrawer() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="flex gap-3 rounded-2xl border border-white/[0.07] bg-surface p-3"
+                        className="flex gap-3 rounded-2xl border border-black/[0.08] bg-surface p-3"
                       >
                         <Link
                           href={`/products/${item.slug}`}
@@ -244,11 +244,11 @@ export function CartDrawer() {
                             </button>
                           </div>
                           <div className="mt-auto flex items-center justify-between pt-2">
-                            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-cream px-1 py-0.5">
+                            <div className="flex items-center gap-1 rounded-full border border-black/10 bg-cream px-1 py-0.5">
                               <button
                                 onClick={() => setQty(item.id, item.qty + 1)}
                                 aria-label="زيادة الكمية"
-                                className="grid size-6 place-items-center rounded-full text-ink transition hover:brightness-110/[0.06]"
+                                className="grid size-6 place-items-center rounded-full text-ink transition hover:bg-black/[0.06]"
                               >
                                 <Plus className="size-3.5" />
                               </button>
@@ -258,7 +258,7 @@ export function CartDrawer() {
                               <button
                                 onClick={() => setQty(item.id, item.qty - 1)}
                                 aria-label="تقليل الكمية"
-                                className="grid size-6 place-items-center rounded-full text-ink transition hover:brightness-110/[0.06]"
+                                className="grid size-6 place-items-center rounded-full text-ink transition hover:bg-black/[0.06]"
                               >
                                 <Minus className="size-3.5" />
                               </button>
@@ -276,7 +276,7 @@ export function CartDrawer() {
             </div>
 
             {items.length > 0 && (
-              <div className="border-t border-white/8 bg-surface px-5 py-5">
+              <div className="border-t border-black/[0.08] bg-surface px-5 py-5">
                 <div className="mb-4 flex items-center justify-between">
                   <span className="text-sm text-muted">المجموع الفرعي</span>
                   <span className="font-display text-xl font-extrabold text-ink">

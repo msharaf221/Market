@@ -27,11 +27,11 @@ export default function CheckoutPage() {
               { icon: CheckCircle2, label: "تأكيد الطلب", state: "next" },
             ].map((s, i) => (
               <div key={s.label} className="flex items-center gap-2 sm:gap-3">
-                {i > 0 && <span className="h-px w-6 bg-white/10 sm:w-10" />}
+                {i > 0 && <span className="h-px w-6 bg-black/[0.05] sm:w-10" />}
                 <span
                   className={`flex items-center gap-2 rounded-full px-4 py-2 ${
                     s.state === "current"
-                      ? "bg-gradient-to-br from-forest to-forest-deep text-[#04140e] shadow"
+                      ? "bg-gradient-to-br from-forest to-forest-deep text-white shadow"
                       : s.state === "done"
                         ? "bg-forest/10 text-forest"
                         : "bg-surface text-muted"

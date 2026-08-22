@@ -18,13 +18,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/products"
-          className="rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-4 text-sm font-bold text-[#04140e] transition hover:brightness-110"
+          className="rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-4 text-sm font-bold text-white transition hover:brightness-110"
         >
           تسوق المنتجات
         </Link>
         <Link
           href="/"
-          className="rounded-full border-2 border-white/10 bg-surface px-8 py-[14px] text-sm font-bold text-espresso transition hover:border-forest hover:text-forest"
+          className="rounded-full border-2 border-black/10 bg-surface px-8 py-[14px] text-sm font-bold text-espresso transition hover:border-forest hover:text-forest"
         >
           الرئيسية
         </Link>

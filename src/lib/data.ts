@@ -1,6 +1,7 @@
 import { and, desc, eq, gte, ilike, isNotNull, isNull, lte, ne, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { categories, coupons, orderItems, orders, products, reviews } from "@/db/schema";
+import { FALLBACK_CATEGORIES, FALLBACK_PRODUCTS } from "@/lib/fallback-catalog";
 
 /* ---------- types ---------- */
 export type ProductListItem = {
@@ -42,6 +43,42 @@ export type ProductFilters = {
   sort?: SortKey;
 };
 
+function fallbackCategories(): CategoryWithCount[] {
+  return FALLBACK_CATEGORIES.map(({ sortOrder: _sortOrder, ...category }) => category);
+}
+
+function fallbackProducts(filters: ProductFilters = {}): ProductListItem[] {
+  const categoryId = filters.categorySlug
+    ? FALLBACK_CATEGORIES.find((category) => category.slug === filters.categorySlug)?.id
+    : undefined;
+  const query = filters.q?.trim().toLocaleLowerCase("ar");
+
+  const items = FALLBACK_PRODUCTS.filter((product) => {
+    if (filters.categorySlug && product.categoryId !== categoryId) return false;
+    if (
+      query &&
+      !`${product.name} ${product.shortDesc}`.toLocaleLowerCase("ar").includes(query)
+    )
+      return false;
+    if (typeof filters.minPrice === "number" && product.priceCents < filters.minPrice * 100)
+      return false;
+    if (typeof filters.maxPrice === "number" && product.priceCents > filters.maxPrice * 100)
+      return false;
+    if (filters.sale && product.compareAtCents === null) return false;
+    if (filters.inStock && product.stock < 1) return false;
+    return true;
+  }).map(({ description: _description, createdAt: _createdAt, ...product }) => product);
+
+  const sort = filters.sort ?? "newest";
+  return items.sort((a, b) => {
+    if (sort === "price-asc") return a.priceCents - b.priceCents;
+    if (sort === "price-desc") return b.priceCents - a.priceCents;
+    if (sort === "rating") return b.avgRating - a.avgRating || b.reviewCount - a.reviewCount;
+    if (sort === "popular") return b.reviewCount - a.reviewCount || a.id - b.id;
+    return b.id - a.id;
+  });
+}
+
 const productColumns = {
   id: products.id,
   slug: products.slug,
@@ -79,7 +116,7 @@ export async function getCategories(): Promise<CategoryWithCount[]> {
       .orderBy(categories.sortOrder);
     return rows;
   } catch {
-    return [];
+    return fallbackCategories();
   }
 }
 
@@ -92,7 +129,7 @@ export async function getCategoryBySlug(slug: string) {
       .limit(1);
     return row ?? null;
   } catch {
-    return null;
+    return FALLBACK_CATEGORIES.find((category) => category.slug === slug) ?? null;
   }
 }
 
@@ -145,7 +182,8 @@ export async function getProducts(filters: ProductFilters = {}): Promise<{
 
     return { items, total: items.length };
   } catch {
-    return { items: [], total: 0 };
+    const items = fallbackProducts(filters);
+    return { items, total: items.length };
   }
 }
 
@@ -160,7 +198,9 @@ export async function getFeaturedProducts(limit = 8): Promise<ProductListItem[]>
       .orderBy(sql`count(${reviews.id}) desc`)
       .limit(limit);
   } catch {
-    return [];
+    return fallbackProducts({ sort: "popular" })
+      .filter((product) => product.isFeatured)
+      .slice(0, limit);
   }
 }
 
@@ -175,7 +215,13 @@ export async function getSaleProducts(limit = 4): Promise<ProductListItem[]> {
       .orderBy(sql`(${products.compareAtCents} - ${products.priceCents}) desc`)
       .limit(limit);
   } catch {
-    return [];
+    return fallbackProducts({ sale: true })
+      .sort(
+        (a, b) =>
+          (b.compareAtCents ?? b.priceCents) - b.priceCents -
+          ((a.compareAtCents ?? a.priceCents) - a.priceCents)
+      )
+      .slice(0, limit);
   }
 }
 
@@ -202,7 +248,10 @@ export async function getProductBySlug(slug: string) {
       .limit(1);
     return { ...row, category: category ?? null };
   } catch {
-    return null;
+    const product = FALLBACK_PRODUCTS.find((item) => item.slug === slug);
+    if (!product) return null;
+    const category = FALLBACK_CATEGORIES.find((item) => item.id === product.categoryId) ?? null;
+    return { ...product, category };
   }
 }
 
@@ -221,7 +270,9 @@ export async function getRelatedProducts(
       .orderBy(sql`count(${reviews.id}) desc`)
       .limit(limit);
   } catch {
-    return [];
+    return fallbackProducts({ sort: "popular" })
+      .filter((product) => product.categoryId === categoryId && product.id !== excludeId)
+      .slice(0, limit);
   }
 }
 
@@ -462,6 +513,10 @@ export async function getStoreStats() {
       .leftJoin(reviews, eq(reviews.productId, products.id));
     return row;
   } catch {
-    return { productCount: 0, reviewCount: 0, avgRating: 5 };
+    return {
+      productCount: FALLBACK_PRODUCTS.length,
+      reviewCount: FALLBACK_PRODUCTS.reduce((sum, product) => sum + product.reviewCount, 0),
+      avgRating: 4.8,
+    };
   }
 }

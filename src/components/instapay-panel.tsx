@@ -75,12 +75,12 @@ export function InstaPayPanel({
                 className={`flex items-center gap-2.5 rounded-xl border-2 px-3.5 py-3 text-right text-[13px] font-bold transition ${
                   bank === b.code
                     ? "border-forest bg-forest/5 text-ink"
-                    : "border-white/10 text-espresso hover:border-white/20"
+                    : "border-black/10 text-espresso hover:border-black/20"
                 }`}
               >
                 <span
                   className={`grid size-8 shrink-0 place-items-center rounded-full text-[9px] font-extrabold ${
-                    bank === b.code ? "bg-gradient-to-br from-forest to-forest-deep text-[#04140e]" : "bg-white/10 text-muted"
+                    bank === b.code ? "bg-gradient-to-br from-forest to-forest-deep text-white" : "bg-black/[0.05] text-muted"
                   }`}
                 >
                   {b.code.slice(0, 3)}
@@ -92,7 +92,7 @@ export function InstaPayPanel({
           <button
             type="submit"
             disabled={!bank}
-            className="mt-5 w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-[#04140e] shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-40"
+            className="mt-5 w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-40"
           >
             متابعة الدفع بإنستا باي
           </button>

@@ -92,7 +92,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
   return (
     <form onSubmit={submit} className="grid gap-6 lg:grid-cols-3">
       {/* main fields */}
-      <div className="space-y-5 rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm lg:col-span-2">
+      <div className="space-y-5 rounded-3xl border border-black/[0.08] bg-surface p-6 shadow-sm lg:col-span-2">
         <div>
           <label className={label}>اسم المنتج *</label>
           <input required minLength={3} value={name} onChange={(e) => setName(e.target.value)} className="input-base" placeholder="طماطم بلدي" />
@@ -153,7 +153,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
 
       {/* price & stock */}
       <div className="space-y-5">
-        <div className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm">
+        <div className="rounded-3xl border border-black/[0.08] bg-surface p-6 shadow-sm">
           <h3 className="font-display text-base font-bold text-ink">السعر والمخزون</h3>
           <div className="mt-4 space-y-4">
             <div>
@@ -192,7 +192,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-[#04140e] shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
         >
           <Save className="size-5" />
           {pending ? "جاري الحفظ…" : product ? "حفظ التعديلات" : "إضافة المنتج"}
