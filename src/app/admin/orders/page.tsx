@@ -23,9 +23,9 @@ const FILTERS: { key: OrderStatusFilter; label: string }[] = [
 function statusTone(s: string) {
   if (s.includes("بانتظار الدفع")) return "bg-clay/10 text-clay";
   if (s.includes("تم التوصيل")) return "bg-forest/10 text-forest";
-  if (s.includes("ملغي")) return "bg-ink/8 text-ink/50";
+  if (s.includes("ملغي")) return "bg-white/5 text-muted";
   if (s.includes("الطريق")) return "bg-saffron/15 text-honey";
-  return "bg-sand text-ink/60";
+  return "bg-elevated text-muted";
 }
 
 export default async function AdminOrdersPage({
@@ -45,8 +45,8 @@ export default async function AdminOrdersPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-extrabold text-forest-deep">الطلبات</h1>
-        <p className="mt-1 text-[13px] text-ink/50">
+        <h1 className="font-display text-2xl font-extrabold text-ink">الطلبات</h1>
+        <p className="mt-1 text-[13px] text-muted">
           {orders.length} طلب {filterKey !== "all" ? "في الحالة المختارة" : "إجمالي"}
         </p>
       </div>
@@ -59,12 +59,12 @@ export default async function AdminOrdersPage({
             href={f.key === "all" ? "/admin/orders" : `/admin/orders?status=${f.key}`}
             className={`rounded-full border px-4 py-2 text-[13px] font-bold transition ${
               filterKey === f.key
-                ? "border-forest bg-forest text-white"
-                : "border-ink/10 bg-white text-ink/60 hover:border-forest/40"
+                ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-[#04140e]"
+                : "border-white/10 bg-surface text-muted hover:border-forest/40"
             }`}
           >
             {f.label}
-            <span className={`mr-1.5 text-[11px] ${filterKey === f.key ? "text-white/70" : "text-ink/40"}`}>
+            <span className={`mr-1.5 text-[11px] ${filterKey === f.key ? "text-[#04140e]/70" : "text-muted"}`}>
               {counts[f.key] ?? 0}
             </span>
           </Link>
@@ -72,17 +72,17 @@ export default async function AdminOrdersPage({
       </div>
 
       {orders.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-ink/15 bg-white/60 py-20 text-center">
-          <span className="grid size-16 place-items-center rounded-full bg-sand text-forest/50">
+        <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-white/10 bg-cream/70 py-20 text-center">
+          <span className="grid size-16 place-items-center rounded-full bg-elevated text-forest/50">
             <ClipboardList className="size-8" strokeWidth={1.5} />
           </span>
           <p className="font-display text-lg font-bold">مفيش طلبات في الحالة دي</p>
-          <p className="text-[13px] text-ink/45">أول طلب هيظهر هنا على طول</p>
+          <p className="text-[13px] text-muted">أول طلب هيظهر هنا على طول</p>
         </div>
       ) : (
         <div className="space-y-4">
           {orders.map((o) => (
-            <article key={o.id} className="rounded-3xl border border-ink/8 bg-white p-5 shadow-sm sm:p-6">
+            <article key={o.id} className="rounded-3xl border border-white/[0.07] bg-surface p-5 shadow-sm sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 {/* identity */}
                 <div className="flex items-center gap-3">
@@ -93,7 +93,7 @@ export default async function AdminOrdersPage({
                     <p className="font-mono text-sm font-extrabold text-ink" dir="ltr">
                       {o.orderNumber}
                     </p>
-                    <p className="text-[12px] text-ink/45">
+                    <p className="text-[12px] text-muted">
                       {new Intl.DateTimeFormat("ar-EG-u-nu-latn", { dateStyle: "medium", timeStyle: "short" }).format(o.createdAt)}
                     </p>
                   </div>
@@ -104,7 +104,7 @@ export default async function AdminOrdersPage({
               </div>
 
               {/* customer */}
-              <div className="mt-4 grid gap-x-8 gap-y-1.5 text-[13px] text-ink/65 sm:grid-cols-2">
+              <div className="mt-4 grid gap-x-8 gap-y-1.5 text-[13px] text-muted sm:grid-cols-2">
                 <p>
                   <b className="text-ink">العميل:</b> {o.customerName} —{" "}
                   <span dir="ltr">{o.phone}</span>
@@ -115,7 +115,7 @@ export default async function AdminOrdersPage({
                 <p className="sm:col-span-2">
                   <b className="text-ink">العنوان:</b> {o.address}
                   {o.notes && (
-                    <span className="mr-3 rounded-full bg-sand px-2.5 py-0.5 text-[11px] font-bold text-ink/55">
+                    <span className="mr-3 rounded-full bg-elevated px-2.5 py-0.5 text-[11px] font-bold text-muted">
                       ملاحظة: {o.notes}
                     </span>
                   )}
@@ -123,17 +123,17 @@ export default async function AdminOrdersPage({
               </div>
 
               {/* items */}
-              <ul className="mt-4 divide-y divide-ink/6 rounded-2xl bg-sand/30 px-4">
+              <ul className="mt-4 divide-y divide-ink/6 rounded-2xl bg-elevated/30 px-4">
                 {o.items.map((it) => (
                   <li key={it.id} className="flex items-center gap-3 py-2.5">
-                    <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-sand">
+                    <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-elevated">
                       {it.image && (
                         <Image src={it.image} alt={it.name} fill sizes="40px" className="object-cover" />
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[13px] font-bold">{it.name}</p>
-                      <p className="text-[11px] text-ink/45">
+                      <p className="text-[11px] text-muted">
                         {it.unit} × {it.qty}
                       </p>
                     </div>
@@ -146,9 +146,9 @@ export default async function AdminOrdersPage({
 
               {/* totals + payment */}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-ink/55">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-muted">
                   <span>
-                    الدفع: <b className="text-ink/75">{PAYMENT_METHODS[o.paymentMethod] ?? o.paymentMethod}</b>
+                    الدفع: <b className="text-espresso">{PAYMENT_METHODS[o.paymentMethod] ?? o.paymentMethod}</b>
                   </span>
                   {o.couponCode && (
                     <span>
@@ -175,7 +175,7 @@ export default async function AdminOrdersPage({
                   )}
                 </div>
                 <div className="text-left">
-                  <p className="text-[11px] text-ink/45">
+                  <p className="text-[11px] text-muted">
                     المجموع {formatEGP(o.subtotalCents)} + توصيل{" "}
                     {o.deliveryCents === 0 ? "مجاني" : formatEGP(o.deliveryCents)}
                   </p>
@@ -186,7 +186,7 @@ export default async function AdminOrdersPage({
               </div>
 
               {/* actions */}
-              <div className="mt-4 border-t border-dashed border-ink/10 pt-4">
+              <div className="mt-4 border-t border-dashed border-white/10 pt-4">
                 <OrderActions id={o.id} status={o.status} />
               </div>
             </article>

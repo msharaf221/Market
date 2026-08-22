@@ -16,7 +16,7 @@ export function LogoutForm() {
     >
       <button
         type="submit"
-        className="flex items-center gap-1.5 rounded-full border border-cream/20 px-4 py-2 text-[13px] font-bold text-cream/80 transition hover:border-saffron hover:text-saffron"
+        className="flex items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-[13px] font-bold text-espresso transition hover:border-clay/40 hover:text-clay"
       >
         <LogOut className="size-4" />
         خروج

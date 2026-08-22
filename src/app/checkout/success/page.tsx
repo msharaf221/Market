@@ -30,12 +30,12 @@ export default async function SuccessPage({
           <span className="mx-auto grid size-20 place-items-center rounded-full bg-forest/10 text-forest">
             <CheckCircle2 className="size-10" strokeWidth={1.6} />
           </span>
-          <h1 className="mt-6 font-display text-3xl font-extrabold text-forest-deep sm:text-4xl">
+          <h1 className="mt-6 font-display text-3xl font-extrabold text-ink sm:text-4xl">
             {order && order.status === "بانتظار الدفع"
               ? "طلبك في انتظارك يا غالي!"
               : `طلبك وصلنا يا ${order ? order.customerName.split(" ")[0] : "غالي"}!`}
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-ink/55">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted">
             {order && order.status === "بانتظار الدفع" ? (
               "خلص خطوة الدفع اللي تحت، وهنبعتلك تأكيد على طول ونبدأ نجهز طلبك."
             ) : (
@@ -67,14 +67,14 @@ export default async function SuccessPage({
               <QrCode className="size-5" />
               خطوة أخيرة: ادفع عن طريق فوري
             </p>
-            <p className="mt-4 text-xs text-ink/55">رقم المرجع</p>
-            <p className="font-mono text-4xl font-extrabold tracking-widest text-forest-deep" dir="ltr">
+            <p className="mt-4 text-xs text-muted">رقم المرجع</p>
+            <p className="font-mono text-4xl font-extrabold tracking-widest text-ink" dir="ltr">
               {order.fawryRef}
             </p>
-            <p className="mt-2 text-sm font-bold text-ink/70">
+            <p className="mt-2 text-sm font-bold text-espresso">
               المبلغ: <span className="text-forest">{formatEGP(order.totalCents)}</span>
             </p>
-            <ul className="mx-auto mt-5 max-w-md space-y-2 text-right text-[12px] leading-6 text-ink/60">
+            <ul className="mx-auto mt-5 max-w-md space-y-2 text-right text-[12px] leading-6 text-muted">
               <li>1. ادخل أي ماكينة ATM أو تطبيق بنكك واختار «فوري».</li>
               <li>2. اختار «سداد فواتير» ثم «المرجعي المباشر» وادخل الرقم.</li>
               <li>3. ادفع المبلغ، وهنبعتلك تأكيد فور وصول الدفع (خلال دقائق).</li>
@@ -92,10 +92,10 @@ export default async function SuccessPage({
               <Wallet className="size-5" />
             </span>
             <div>
-              <p className="text-sm font-bold text-forest-deep">
+              <p className="text-sm font-bold text-ink">
                 بنأكد تحويلك دلوقتي
               </p>
-              <p className="mt-1 text-[13px] leading-7 text-ink/60">
+              <p className="mt-1 text-[13px] leading-7 text-muted">
                 استلمنا كود التحويل{" "}
                 <b className="font-mono" dir="ltr">
                   {order.walletCode}
@@ -117,7 +117,7 @@ export default async function SuccessPage({
         </Reveal>
       ) : (
         <Reveal delay={0.12}>
-          <div className="mt-10 rounded-3xl border border-dashed border-ink/15 bg-white/70 p-10 text-center text-sm text-ink/55">
+          <div className="mt-10 rounded-3xl border border-dashed border-white/10 bg-surface/70 p-10 text-center text-sm text-muted">
             تم تأكيد طلبك بنجاح — لم نتمكن من عرض التفاصيل الآن، لكن لا تقلق، طلبك في
             أيدٍ أمينة.
           </div>
@@ -128,7 +128,7 @@ export default async function SuccessPage({
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href={`/track?q=${o ?? ""}`}
-            className="inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-white transition hover:bg-forest-deep"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-4 text-sm font-bold text-[#04140e] transition hover:brightness-110"
           >
             <Navigation className="size-4.5" />
             تتبع طلبك
@@ -156,13 +156,13 @@ export default async function SuccessPage({
           )}
           <Link
             href="/products"
-            className="rounded-full border-2 border-ink/10 bg-white px-8 py-[14px] text-sm font-bold text-ink/70 transition hover:border-forest hover:text-forest"
+            className="rounded-full border-2 border-white/10 bg-surface px-8 py-[14px] text-sm font-bold text-espresso transition hover:border-forest hover:text-forest"
           >
             متابعة التسوق
           </Link>
         </div>
         {order && (
-          <p className="mt-6 text-center text-[11px] text-ink/40">
+          <p className="mt-6 text-center text-[11px] text-muted">
             طريقة الدفع: {PAYMENT_METHODS[order.paymentMethod] ?? order.paymentMethod} —
             احتفظ برقم الطلب ده <b dir="ltr">{order.orderNumber}</b> للاستفسار.
           </p>

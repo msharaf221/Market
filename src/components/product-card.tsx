@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Plus } from "lucide-react";
+import { Plus, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "@/components/cart";
 import { RatingStars } from "@/components/rating-stars";
@@ -23,45 +23,46 @@ export function ProductCard({
 
   return (
     <motion.article
-      whileHover={{ y: -6 }}
-      transition={{ type: "spring", stiffness: 300, damping: 24 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-ink/8 bg-white shadow-[0_2px_10px_-2px_rgb(27_26_21/0.06)] transition-shadow hover:shadow-[0_4px_14px_-4px_rgb(27_26_21/0.10),0_24px_56px_-16px_rgb(27_26_21/0.18)]"
+      whileHover={{ y: -4 }}
+      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-surface shadow-[0_8px_30px_-18px_rgb(0_0_0/0.7)] transition-colors hover:border-forest/35"
     >
       <Link href={`/products/${product.slug}`} className="relative block">
-        <div className="relative aspect-square overflow-hidden bg-sand">
+        <div className="relative aspect-square overflow-hidden bg-elevated">
           <Image
             src={product.images[0]}
             alt={product.name}
             fill
             priority={priority}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cream/80 via-transparent to-transparent opacity-80" />
         </div>
 
         <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5">
           {discount && (
-            <span className="rounded-full bg-clay px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
-              خصم {discount}%
+            <span className="rounded-full bg-clay px-2.5 py-1 text-[11px] font-bold text-white shadow-lg shadow-clay/30">
+              −{discount}%
             </span>
           )}
           {product.badge && !discount && (
-            <span className="rounded-full bg-saffron px-2.5 py-1 text-[11px] font-bold text-forest-deep shadow-sm">
+            <span className="rounded-full bg-forest/95 px-2.5 py-1 text-[11px] font-bold text-[#04140e] shadow-lg shadow-forest/25">
               {product.badge}
             </span>
           )}
         </div>
 
         {outOfStock && (
-          <div className="absolute inset-0 grid place-items-center bg-white/60 backdrop-blur-[1px]">
-            <span className="rounded-full bg-ink/80 px-4 py-1.5 text-xs font-bold text-white">
+          <div className="absolute inset-0 grid place-items-center bg-cream/70 backdrop-blur-[2px]">
+            <span className="rounded-full border border-white/15 bg-elevated px-4 py-1.5 text-xs font-bold text-ink">
               نفدت الكمية
             </span>
           </div>
         )}
         {!outOfStock && product.stock <= 12 && (
-          <span className="absolute right-3 bottom-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-clay shadow-sm backdrop-blur">
-            باقي القليل — اطلب دلوقتي
+          <span className="absolute bottom-3 right-3 rounded-full border border-clay/30 bg-blush/90 px-2.5 py-1 text-[10px] font-bold text-clay backdrop-blur">
+            باقي القليل
           </span>
         )}
       </Link>
@@ -69,14 +70,14 @@ export function ProductCard({
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-center gap-2">
           <RatingStars rating={product.avgRating} className="size-3.5" />
-          <span className="text-[11px] text-ink/45">({product.reviewCount})</span>
+          <span className="text-[11px] text-muted">({product.reviewCount})</span>
         </div>
         <Link href={`/products/${product.slug}`} className="mt-1.5">
-          <h3 className="font-display text-[15px] font-bold leading-snug text-ink transition-colors group-hover:text-forest sm:text-base">
+          <h3 className="font-display text-[15px] font-bold leading-snug text-ink transition-colors group-hover:text-moss sm:text-base">
             {product.name}
           </h3>
         </Link>
-        <p className="mt-0.5 text-xs text-ink/45">{product.unit}</p>
+        <p className="mt-0.5 text-xs text-muted">{product.unit}</p>
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-4">
           <div className="leading-tight">
@@ -84,7 +85,7 @@ export function ProductCard({
               {formatEGP(product.priceCents)}
             </p>
             {product.compareAtCents && (
-              <p className="text-xs text-ink/40 line-through">
+              <p className="text-xs text-muted line-through">
                 {formatEGP(product.compareAtCents)}
               </p>
             )}
@@ -105,9 +106,13 @@ export function ProductCard({
               });
             }}
             aria-label={`أضف ${product.name} إلى السلة`}
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-forest text-white shadow-[0_4px_12px_-4px_rgb(29_77_56/0.5)] transition hover:bg-forest-deep active:scale-90 disabled:cursor-not-allowed disabled:bg-ink/20 disabled:shadow-none"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-forest to-forest-deep text-[#04140e] shadow-[0_8px_20px_-8px_rgb(16_185_129/0.7)] transition hover:brightness-110 active:scale-90 disabled:cursor-not-allowed disabled:from-elevated disabled:to-elevated disabled:text-muted disabled:shadow-none"
           >
-            <Plus className="size-5" strokeWidth={2.2} />
+            {outOfStock ? (
+              <ShoppingBag className="size-4.5" strokeWidth={2} />
+            ) : (
+              <Plus className="size-5" strokeWidth={2.2} />
+            )}
           </button>
         </div>
       </div>

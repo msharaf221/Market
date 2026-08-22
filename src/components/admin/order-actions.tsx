@@ -52,7 +52,7 @@ export function OrderActions({ id, status }: Props) {
           type="button"
           disabled={busy}
           onClick={() => act("confirm-payment", "اتأكد الدفع — الطلب بقى في التجهيز")}
-          className={`${BTN} bg-forest text-white hover:bg-forest-deep`}
+          className={`${BTN} bg-gradient-to-br from-forest to-forest-deep text-[#04140e] hover:brightness-110`}
         >
           <Banknote className="size-4" />
           تأكيد الدفع يدوياً
@@ -63,7 +63,7 @@ export function OrderActions({ id, status }: Props) {
           type="button"
           disabled={busy}
           onClick={() => act("start-delivery", "المندوب خرج بالطلب")}
-          className={`${BTN} bg-saffron text-forest-deep hover:bg-honey`}
+          className={`${BTN} bg-saffron text-ink hover:bg-honey`}
         >
           <Truck className="size-4" />
           بدء التوصيل
@@ -74,7 +74,7 @@ export function OrderActions({ id, status }: Props) {
           type="button"
           disabled={busy}
           onClick={() => act("delivered", "تم التوصيل — طلب سعيد 🎉")}
-          className={`${BTN} bg-forest text-white hover:bg-forest-deep`}
+          className={`${BTN} bg-gradient-to-br from-forest to-forest-deep text-[#04140e] hover:brightness-110`}
         >
           <BadgeCheck className="size-4" />
           تم التوصيل

@@ -11,12 +11,12 @@ export default async function NewProductPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-forest-deep">منتج جديد</h1>
-          <p className="mt-1 text-[13px] text-ink/50">املأ البيانات والمنتج هيظهر في المتجر على طول</p>
+          <h1 className="font-display text-2xl font-extrabold text-ink">منتج جديد</h1>
+          <p className="mt-1 text-[13px] text-muted">املأ البيانات والمنتج هيظهر في المتجر على طول</p>
         </div>
         <Link
           href="/admin/products"
-          className="flex items-center gap-1.5 text-sm font-bold text-ink/50 transition hover:text-forest"
+          className="flex items-center gap-1.5 text-sm font-bold text-muted transition hover:text-forest"
         >
           <ArrowRight className="size-4" />
           رجوع للقائمة

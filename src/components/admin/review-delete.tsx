@@ -37,7 +37,7 @@ export function ReviewDelete({ id, author }: { id: number; author: string }) {
       type="button"
       onClick={del}
       disabled={busy}
-      className="grid size-9 shrink-0 place-items-center rounded-full text-ink/30 transition hover:bg-clay/10 hover:text-clay disabled:opacity-40"
+      className="grid size-9 shrink-0 place-items-center rounded-full text-muted transition hover:bg-clay/10 hover:text-clay disabled:opacity-40"
       aria-label="حذف التقييم"
     >
       <Trash2 className="size-4" />

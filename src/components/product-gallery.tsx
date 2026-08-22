@@ -17,7 +17,7 @@ export function ProductGallery({
 
   return (
     <div className="lg:sticky lg:top-28">
-      <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-ink/8 bg-sand shadow-[0_20px_60px_-30px_rgb(27_26_21/0.3)]">
+      <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-white/[0.07] bg-elevated shadow-[0_20px_60px_-30px_rgb(27_26_21/0.3)]">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
@@ -38,11 +38,11 @@ export function ProductGallery({
           </motion.div>
         </AnimatePresence>
         {badge && (
-          <span className="absolute right-4 top-4 z-10 rounded-full bg-saffron px-3.5 py-1.5 text-xs font-bold text-forest-deep shadow">
+          <span className="absolute right-4 top-4 z-10 rounded-full bg-saffron px-3.5 py-1.5 text-xs font-bold text-ink shadow">
             {badge}
           </span>
         )}
-        <span className="absolute bottom-4 left-4 z-10 rounded-full bg-ink/55 px-3 py-1 text-[11px] font-bold text-white backdrop-blur">
+        <span className="absolute bottom-4 left-4 z-10 rounded-full bg-black/55 px-3 py-1 text-[11px] font-bold text-white backdrop-blur">
           {active + 1} / {images.length}
         </span>
       </div>
@@ -54,9 +54,9 @@ export function ProductGallery({
               key={i}
               onClick={() => setActive(i)}
               aria-label={`صورة ${i + 1}`}
-              className={`relative aspect-square w-20 overflow-hidden rounded-2xl border-2 bg-sand transition sm:w-24 ${
+              className={`relative aspect-square w-20 overflow-hidden rounded-2xl border-2 bg-elevated transition sm:w-24 ${
                 active === i
-                  ? "border-forest shadow-[0_8px_20px_-8px_rgb(29_77_56/0.5)]"
+                  ? "border-forest shadow-[0_8px_20px_-8px_rgb(16_185_129/0.45)]"
                   : "border-transparent opacity-60 hover:opacity-100"
               }`}
             >

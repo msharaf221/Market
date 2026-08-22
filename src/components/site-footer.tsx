@@ -1,13 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   Clock,
   CreditCard,
-  Leaf,
   MapPin,
   Phone,
-  ShoppingBasket,
+  ShoppingBag,
   Truck,
   Wallet,
+  Zap,
 } from "lucide-react";
 
 function InstagramIcon({ className = "size-4.5" }: { className?: string }) {
@@ -47,41 +50,55 @@ const SHOP_LINKS = [
 
 const HELP_LINKS = [
   { href: "/track", label: "تتبع طلبك" },
-  { href: "/search", label: "البحث في المنتجات" },
-  { href: "/products?sale=1", label: "عروض الأسبوع" },
-  { href: "/#story", label: "قصتنا" },
+  { href: "/search", label: "البحث" },
+  { href: "/products?sale=1", label: "العروض" },
+  { href: "/#story", label: "عن قناوي" },
   { href: "/#contact", label: "تواصل معنا" },
   { href: "/checkout", label: "إتمام الطلب" },
   { href: "/products", label: "كل المنتجات" },
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin") || pathname === "/login") return null;
+
   return (
-    <footer id="contact" className="relative overflow-hidden bg-forest-deep text-cream">
-      <div className="dot-grid pointer-events-none absolute inset-0 opacity-[0.18]" />
-      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 sm:pt-20">
+    <footer
+      id="contact"
+      className="relative mt-8 overflow-hidden border-t border-white/8 bg-elevated text-ink"
+    >
+      <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-32 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-forest/10 blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 sm:pt-16">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* brand */}
           <div className="lg:col-span-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid size-11 place-items-center rounded-2xl bg-saffron text-forest-deep">
-                <ShoppingBasket className="size-6" strokeWidth={1.9} />
+              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-forest to-forest-deep text-[#04140e] shadow-[0_8px_24px_-8px_rgb(16_185_129/0.55)]">
+                <ShoppingBag className="size-5" strokeWidth={2.1} />
               </span>
-              <span className="font-display text-2xl font-extrabold tracking-tight">
-                قناوي <span className="text-saffron">ماركت</span>
+              <span className="font-display text-xl font-extrabold tracking-tight">
+                قناوي{" "}
+                <span className="bg-gradient-to-l from-forest to-saffron bg-clip-text text-transparent">
+                  ماركت
+                </span>
               </span>
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-7 text-cream/65">
-              من قلب السوق البلدي لباب بيتك. بنختار خيرات بلدنا حبة حبة كل صباح،
-              ونوصلهالك طازة في نفس اليوم — لأن أهلك يستاهلوا الأفضل.
+            <p className="mt-5 max-w-xs text-sm leading-7 text-muted">
+              متجر بقالة أونلاين بتجربة حديثة: منتجات طازجة، أسعار واضحة، دفع
+              آمن، وتوصيل سريع لباب بيتك.
             </p>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex items-center gap-2.5">
               {[InstagramIcon, FacebookIcon, XIcon].map((Icon, i) => (
                 <a
                   key={i}
                   href="#"
                   aria-label="تابعنا"
-                  className="grid size-10 place-items-center rounded-full border border-cream/15 text-cream/70 transition hover:border-saffron hover:text-saffron"
+                  className="grid size-10 place-items-center rounded-full border border-white/10 bg-surface/[0.03] text-espresso transition hover:border-forest/50 hover:text-forest"
                 >
                   <Icon className="size-4.5" />
                 </a>
@@ -91,13 +108,13 @@ export function SiteFooter() {
 
           {/* shop links */}
           <div className="lg:col-span-2">
-            <h4 className="font-display text-base font-bold text-saffron">الأقسام</h4>
+            <h4 className="text-sm font-bold text-ink">الأقسام</h4>
             <ul className="mt-5 space-y-3">
               {SHOP_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-cream/65 transition hover:text-cream"
+                    className="text-sm text-muted transition hover:text-forest"
                   >
                     {l.label}
                   </Link>
@@ -108,13 +125,13 @@ export function SiteFooter() {
 
           {/* help links */}
           <div className="lg:col-span-2">
-            <h4 className="font-display text-base font-bold text-saffron">روابط سريعة</h4>
+            <h4 className="text-sm font-bold text-ink">روابط سريعة</h4>
             <ul className="mt-5 space-y-3">
               {HELP_LINKS.map((l) => (
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="text-sm text-cream/65 transition hover:text-cream"
+                    className="text-sm text-muted transition hover:text-forest"
                   >
                     {l.label}
                   </Link>
@@ -125,55 +142,56 @@ export function SiteFooter() {
 
           {/* contact */}
           <div className="lg:col-span-4">
-            <h4 className="font-display text-base font-bold text-saffron">تواصل معنا</h4>
-            <ul className="mt-5 space-y-4 text-sm text-cream/70">
+            <h4 className="text-sm font-bold text-ink">تواصل معنا</h4>
+            <ul className="mt-5 space-y-4 text-sm text-muted">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 size-4.5 shrink-0 text-saffron" />
+                <MapPin className="mt-0.5 size-4.5 shrink-0 text-forest" />
                 <span>14 شارع التحرير، الدقي، الجيزة — القاهرة الكبرى</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="size-4.5 shrink-0 text-saffron" />
+                <Phone className="size-4.5 shrink-0 text-forest" />
                 <span>
                   الخط الساخن:{" "}
-                  <b className="text-cream" dir="ltr">
+                  <b className="text-ink" dir="ltr">
                     19777
                   </b>{" "}
                   — والواتساب
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Clock className="size-4.5 shrink-0 text-saffron" />
+                <Clock className="size-4.5 shrink-0 text-forest" />
                 <span>كل أيام الأسبوع من 7 صباحاً حتى 12 منتصف الليل</span>
               </li>
               <li className="flex items-center gap-3">
-                <Truck className="size-4.5 shrink-0 text-saffron" />
+                <Truck className="size-4.5 shrink-0 text-forest" />
                 <span>توصيل خلال ساعتين داخل القاهرة والجيزة</span>
               </li>
             </ul>
             <div className="mt-6 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1.5 text-[11px] font-semibold text-cream/70">
-                <Wallet className="size-3.5 text-saffron" /> الدفع عند الاستلام
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1.5 text-[11px] font-semibold text-cream/70">
-                <CreditCard className="size-3.5 text-saffron" /> فوري / أي ماكينة ATM
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1.5 text-[11px] font-semibold text-cream/70">
-                <Phone className="size-3.5 text-saffron" /> فودافون كاش / أورانج ماني
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 px-3 py-1.5 text-[11px] font-semibold text-cream/70">
-                <Leaf className="size-3.5 text-saffron" /> طازج 100%
-              </span>
+              {[
+                { icon: Wallet, label: "الدفع عند الاستلام" },
+                { icon: CreditCard, label: "فيزا / ميزة" },
+                { icon: Phone, label: "فودافون كاش" },
+                { icon: Zap, label: "توصيل سريع" },
+              ].map((b) => (
+                <span
+                  key={b.label}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-surface/[0.03] px-3 py-1.5 text-[11px] font-semibold text-espresso"
+                >
+                  <b.icon className="size-3.5 text-forest" /> {b.label}
+                </span>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-6 sm:flex-row">
-          <p className="text-xs text-cream/45">
-            © 2026 قناوي ماركت — جميع الحقوق محفوظة. صُنع بحب في مصر.
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/8 pt-6 sm:flex-row">
+          <p className="text-xs text-muted">
+            © 2026 قناوي ماركت — جميع الحقوق محفوظة.
           </p>
-          <p className="flex items-center gap-1.5 text-xs text-cream/45">
-            <Leaf className="size-3.5 text-saffron" />
-            خيرات بلدك… أصيلة زي ما هي
+          <p className="flex items-center gap-1.5 text-xs text-muted">
+            <span className="inline-block size-1.5 rounded-full bg-forest shadow-[0_0_8px_rgb(16_185_129/0.8)]" />
+            تجربة تسوق حديثة · صُنع في مصر
           </p>
         </div>
       </div>

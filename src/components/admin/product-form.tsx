@@ -87,12 +87,12 @@ export function ProductForm({ product, categories }: ProductFormProps) {
     });
   };
 
-  const label = "mb-2 block text-[13px] font-bold text-ink/55";
+  const label = "mb-2 block text-[13px] font-bold text-muted";
 
   return (
     <form onSubmit={submit} className="grid gap-6 lg:grid-cols-3">
       {/* main fields */}
-      <div className="space-y-5 rounded-3xl border border-ink/8 bg-white p-6 shadow-sm lg:col-span-2">
+      <div className="space-y-5 rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm lg:col-span-2">
         <div>
           <label className={label}>اسم المنتج *</label>
           <input required minLength={3} value={name} onChange={(e) => setName(e.target.value)} className="input-base" placeholder="طماطم بلدي" />
@@ -142,7 +142,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
             <button
               type="button"
               onClick={() => setImages((v) => (v ? v + "\n" : "") + DEFAULT_IMAGE)}
-              className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-sand px-3 py-1.5 text-[11px] font-bold text-ink/60 transition hover:bg-saffron/30"
+              className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-elevated px-3 py-1.5 text-[11px] font-bold text-muted transition hover:bg-saffron/30"
             >
               <ImagePlus className="size-3.5" />
               صورة افتراضية
@@ -153,8 +153,8 @@ export function ProductForm({ product, categories }: ProductFormProps) {
 
       {/* price & stock */}
       <div className="space-y-5">
-        <div className="rounded-3xl border border-ink/8 bg-white p-6 shadow-sm">
-          <h3 className="font-display text-base font-bold text-forest-deep">السعر والمخزون</h3>
+        <div className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm">
+          <h3 className="font-display text-base font-bold text-ink">السعر والمخزون</h3>
           <div className="mt-4 space-y-4">
             <div>
               <label className={label}>السعر (ج.م) *</label>
@@ -182,9 +182,9 @@ export function ProductForm({ product, categories }: ProductFormProps) {
               <label className={label}>شارة (اختياري)</label>
               <input value={badge} onChange={(e) => setBadge(e.target.value)} className="input-base" placeholder="طازج اليوم / الأكثر مبيعاً" />
             </div>
-            <label className="flex cursor-pointer items-center gap-2.5 rounded-2xl bg-sand/50 px-4 py-3">
+            <label className="flex cursor-pointer items-center gap-2.5 rounded-2xl bg-elevated/50 px-4 py-3">
               <input type="checkbox" checked={isFeatured} onChange={(e) => setIsFeatured(e.target.checked)} className="size-4 accent-forest" />
-              <span className="text-[13px] font-bold text-ink/70">منتج مميز (يظهر في الرئيسية)</span>
+              <span className="text-[13px] font-bold text-espresso">منتج مميز (يظهر في الرئيسية)</span>
             </label>
           </div>
         </div>
@@ -192,7 +192,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-forest py-4 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgb(29_77_56/0.6)] transition hover:bg-forest-deep active:scale-[0.99] disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-[#04140e] shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
         >
           <Save className="size-5" />
           {pending ? "جاري الحفظ…" : product ? "حفظ التعديلات" : "إضافة المنتج"}

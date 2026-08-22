@@ -62,9 +62,9 @@ export default async function AdminDashboardPage() {
   const statusTone = (s: string) => {
     if (s.includes("بانتظار الدفع")) return "bg-clay/10 text-clay";
     if (s.includes("تم التوصيل")) return "bg-forest/10 text-forest";
-    if (s.includes("ملغي")) return "bg-ink/8 text-ink/50";
+    if (s.includes("ملغي")) return "bg-white/5 text-muted";
     if (s.includes("الطريق")) return "bg-saffron/15 text-honey";
-    return "bg-sand text-ink/60";
+    return "bg-elevated text-muted";
   };
 
   return (
@@ -73,12 +73,12 @@ export default async function AdminDashboardPage() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {cards.map((c) => {
           const Inner = (
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-ink/8 bg-white p-4 shadow-sm transition hover:shadow-md">
+            <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.07] bg-surface p-4 shadow-sm transition hover:shadow-md">
               <div className="flex items-center justify-between">
-                <p className="text-[12px] font-bold text-ink/50">{c.label}</p>
+                <p className="text-[12px] font-bold text-muted">{c.label}</p>
                 <c.icon className={`size-4.5 ${c.tone}`} />
               </div>
-              <p className="mt-3 font-display text-2xl font-extrabold text-forest-deep">{c.value}</p>
+              <p className="mt-3 font-display text-2xl font-extrabold text-ink">{c.value}</p>
             </div>
           );
           return c.href ? (
@@ -93,15 +93,15 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* recent orders */}
-        <section className="rounded-3xl border border-ink/8 bg-white p-5 shadow-sm lg:col-span-2">
+        <section className="rounded-3xl border border-white/[0.07] bg-surface p-5 shadow-sm lg:col-span-2">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-forest-deep">أحدث الطلبات</h2>
+            <h2 className="font-display text-lg font-bold text-ink">أحدث الطلبات</h2>
             <Link href="/admin/orders" className="text-[13px] font-bold text-clay hover:underline">
               كل الطلبات ←
             </Link>
           </div>
           {stats.recentOrders.length === 0 ? (
-            <p className="py-10 text-center text-sm text-ink/45">
+            <p className="py-10 text-center text-sm text-muted">
               لسه مفيش طلبات — أول طلب هيظهر هنا.
             </p>
           ) : (
@@ -109,12 +109,12 @@ export default async function AdminDashboardPage() {
               {stats.recentOrders.map((o) => (
                 <div key={o.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-[13px] font-bold text-ink/70" dir="ltr">
+                    <span className="font-mono text-[13px] font-bold text-espresso" dir="ltr">
                       {o.orderNumber}
                     </span>
                     <div className="leading-tight">
                       <p className="text-[13px] font-bold">{o.customerName}</p>
-                      <p className="text-[11px] text-ink/45" dir="ltr">
+                      <p className="text-[11px] text-muted" dir="ltr">
                         {o.phone}
                       </p>
                     </div>
@@ -123,7 +123,7 @@ export default async function AdminDashboardPage() {
                     <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${statusTone(o.status)}`}>
                       {o.status}
                     </span>
-                    <span className="text-[12px] font-bold text-ink/60">
+                    <span className="text-[12px] font-bold text-muted">
                       {PAYMENT_METHODS[o.paymentMethod] ?? o.paymentMethod}
                     </span>
                     <span className="font-display text-sm font-extrabold text-forest">
@@ -137,9 +137,9 @@ export default async function AdminDashboardPage() {
         </section>
 
         {/* low stock */}
-        <section className="rounded-3xl border border-ink/8 bg-white p-5 shadow-sm">
+        <section className="rounded-3xl border border-white/[0.07] bg-surface p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-forest-deep">
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
               <AlertTriangle className="size-5 text-clay" />
               مخزون منخفض
             </h2>
@@ -157,10 +157,10 @@ export default async function AdminDashboardPage() {
           ) : (
             <ul className="mt-4 space-y-2">
               {stats.lowStock.map((p) => (
-                <li key={p.id} className="flex items-center justify-between rounded-xl bg-sand/50 px-3.5 py-2.5">
+                <li key={p.id} className="flex items-center justify-between rounded-xl bg-elevated/50 px-3.5 py-2.5">
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-bold">{p.name}</p>
-                    <p className="text-[11px] text-ink/45">
+                    <p className="text-[11px] text-muted">
                       {p.stock === 0 ? "نفد المخزون" : `باقي ${p.stock} فقط`}
                     </p>
                   </div>
@@ -177,7 +177,7 @@ export default async function AdminDashboardPage() {
           )}
           <Link
             href="/admin/products/new"
-            className="mt-5 flex items-center justify-center gap-1.5 rounded-full bg-forest py-3 text-sm font-bold text-white transition hover:bg-forest-deep"
+            className="mt-5 flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-br from-forest to-forest-deep py-3 text-sm font-bold text-[#04140e] transition hover:brightness-110"
           >
             <Plus className="size-4" />
             إضافة منتج

@@ -109,16 +109,16 @@ export function CheckoutForm() {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-28 text-center">
-        <span className="grid size-20 place-items-center rounded-full bg-sand text-forest/50">
+        <span className="grid size-20 place-items-center rounded-full bg-elevated text-forest/50">
           <ShoppingBasket className="size-9" strokeWidth={1.5} />
         </span>
-        <h2 className="font-display text-2xl font-bold text-forest-deep">سلتك فاضية</h2>
-        <p className="max-w-sm text-sm text-ink/50">
+        <h2 className="font-display text-2xl font-bold text-ink">سلتك فاضية</h2>
+        <p className="max-w-sm text-sm text-muted">
           لازم تضيف منتجات للسلة الأول قبل إتمام الطلب.
         </p>
         <Link
           href="/products"
-          className="mt-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-white transition hover:bg-forest-deep"
+          className="mt-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-4 text-sm font-bold text-[#04140e] transition hover:brightness-110"
         >
           ابدأ التسوق
         </Link>
@@ -160,8 +160,8 @@ export function CheckoutForm() {
       {/* ------- form side ------- */}
       <div className="space-y-6 lg:col-span-7">
         {/* delivery info */}
-        <section className="rounded-3xl border border-ink/8 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-forest-deep">
+        <section className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8">
+          <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">
             <span className="grid size-9 place-items-center rounded-full bg-forest/10 text-forest">
               <Truck className="size-4.5" />
             </span>
@@ -169,7 +169,7 @@ export function CheckoutForm() {
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="relative">
-              <User className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/30" />
+              <User className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
               <input
                 required
                 value={name}
@@ -179,7 +179,7 @@ export function CheckoutForm() {
               />
             </div>
             <div className="relative">
-              <Phone className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/30" />
+              <Phone className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
               <input
                 required
                 value={phone}
@@ -199,7 +199,7 @@ export function CheckoutForm() {
               className="input-base sm:col-span-2"
             />
             <div className="sm:col-span-2">
-              <label className="mb-2 block text-xs font-bold text-ink/55">المدينة *</label>
+              <label className="mb-2 block text-xs font-bold text-muted">المدينة *</label>
               <div className="flex flex-wrap gap-2">
                 {Object.keys(DELIVERY_FEES).map((c) => (
                   <button
@@ -218,7 +218,7 @@ export function CheckoutForm() {
               </div>
             </div>
             <div className="relative sm:col-span-2">
-              <MapPin className="pointer-events-none absolute right-4 top-4 size-4 text-ink/30" />
+              <MapPin className="pointer-events-none absolute right-4 top-4 size-4 text-muted" />
               <textarea
                 required
                 value={address}
@@ -239,8 +239,8 @@ export function CheckoutForm() {
         </section>
 
         {/* payment */}
-        <section className="rounded-3xl border border-ink/8 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-forest-deep">
+        <section className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8">
+          <h2 className="flex items-center gap-2.5 font-display text-lg font-bold text-ink">
             <span className="grid size-9 place-items-center rounded-full bg-forest/10 text-forest">
               <CreditCard className="size-4.5" />
             </span>
@@ -254,45 +254,45 @@ export function CheckoutForm() {
                 onClick={() => setPayment(p.value)}
                 className={`flex flex-col items-start gap-2 rounded-2xl border-2 p-4 text-right transition ${
                   payment === p.value
-                    ? "border-forest bg-forest/5 shadow-[0_8px_20px_-10px_rgb(29_77_56/0.4)]"
-                    : "border-ink/10 hover:border-ink/25"
+                    ? "border-forest bg-forest/5 shadow-[0_8px_20px_-10px_rgb(16_185_129/0.35)]"
+                    : "border-white/10 hover:border-white/20"
                 }`}
               >
                 <span
                   className={`grid size-10 place-items-center rounded-full transition ${
-                    payment === p.value ? "bg-forest text-white" : "bg-ink/6 text-ink/50"
+                    payment === p.value ? "bg-gradient-to-br from-forest to-forest-deep text-[#04140e]" : "bg-white/10 text-muted"
                   }`}
                 >
                   <p.icon className="size-5" strokeWidth={1.8} />
                 </span>
                 <span className="text-sm font-bold">{p.label}</span>
-                <span className="text-[11px] leading-4 text-ink/50">{p.desc}</span>
+                <span className="text-[11px] leading-4 text-muted">{p.desc}</span>
               </button>
             ))}
           </div>
 
           {/* تعليمات طريقة الدفع */}
           {payment === "card" && (
-            <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
+            <p className="mt-4 rounded-2xl bg-surface/70 px-4 py-3 text-[12px] leading-6 text-muted">
               بعد تأكيد الطلب هتلاقي نموذج الدفع على صفحة الطلب — ادفع بالبطاقة وهنبدأ
               التجهيز فور تأكيد العملية.
             </p>
           )}
           {payment === "instapay" && (
-            <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
+            <p className="mt-4 rounded-2xl bg-surface/70 px-4 py-3 text-[12px] leading-6 text-muted">
               بعد تأكيد الطلب هتختار بنكك وتكمل التحويل من تطبيق البنك (انستا باي) —
               الطلب بيتأكد فور وصول التحويل.
             </p>
           )}
           {payment === "fawry" && (
-            <p className="mt-4 rounded-2xl bg-sand/70 px-4 py-3 text-[12px] leading-6 text-ink/65">
+            <p className="mt-4 rounded-2xl bg-surface/70 px-4 py-3 text-[12px] leading-6 text-muted">
               بعد تأكيد الطلب هيظهرلك <b>رقم مرجعي فوري</b> — ادفع الإجمالي من أي
               ماكينة ATM أو منفذ فوري خلال 72 ساعة، وهنبدأ التجهيز فور وصول الدفع.
             </p>
           )}
           {payment === "wallet" && (
             <div className="mt-4">
-              <label className="mb-2 block text-xs font-bold text-ink/55">
+              <label className="mb-2 block text-xs font-bold text-muted">
                 حوّل {formatEGP(total)} على رقم المحفظة:
                 <span className="mr-1 font-mono text-forest" dir="ltr">
                   {STORE_WALLET_NUMBER}
@@ -308,13 +308,13 @@ export function CheckoutForm() {
                 dir="ltr"
                 style={{ textAlign: "right" }}
               />
-              <p className="mt-2 text-[11px] text-ink/45">
+              <p className="mt-2 text-[11px] text-muted">
                 بنأكد التحويل بالكود قبل بدء التجهيز — ولو فيه أي مشكلة هنتواصل معاك
                 تليفونياً.
               </p>
             </div>
           )}
-          <p className="mt-4 flex items-center gap-1.5 text-[11px] text-ink/45">
+          <p className="mt-4 flex items-center gap-1.5 text-[11px] text-muted">
             <Lock className="size-3.5" />
             بياناتك محمية — هذه نسخة تجريبية ولن يتم خصم أي مبلغ فعلي.
           </p>
@@ -324,10 +324,10 @@ export function CheckoutForm() {
       {/* ------- summary side ------- */}
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
-          <section className="rounded-3xl border border-ink/8 bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="flex items-center justify-between font-display text-lg font-bold text-forest-deep">
+          <section className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8">
+            <h2 className="flex items-center justify-between font-display text-lg font-bold text-ink">
               ملخص الطلب
-              <span className="rounded-full bg-sand px-3 py-1 text-xs font-bold text-ink/60">
+              <span className="rounded-full bg-elevated px-3 py-1 text-xs font-bold text-muted">
                 {items.reduce((n, i) => n + i.qty, 0)} منتج
               </span>
             </h2>
@@ -335,15 +335,15 @@ export function CheckoutForm() {
             <ul className="mt-5 max-h-72 space-y-3 overflow-y-auto pl-1">
               {items.map((i) => (
                 <li key={i.id} className="flex items-center gap-3">
-                  <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-sand">
+                  <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-elevated">
                     <Image src={i.image} alt={i.name} fill sizes="56px" className="object-cover" />
-                    <span className="absolute bottom-0.5 left-0.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-ink/75 px-1 text-[10px] font-bold text-white">
+                    <span className="absolute bottom-0.5 left-0.5 grid min-h-5 min-w-5 place-items-center rounded-full bg-black/70 px-1 text-[10px] font-bold text-white">
                       {i.qty}
                     </span>
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold">{i.name}</p>
-                    <p className="text-[11px] text-ink/45">{i.unit}</p>
+                    <p className="text-[11px] text-muted">{i.unit}</p>
                   </div>
                   <p className="shrink-0 text-sm font-bold text-forest">
                     {formatEGP(i.priceCents * i.qty)}
@@ -353,21 +353,21 @@ export function CheckoutForm() {
             </ul>
 
             {/* coupon */}
-            <div className="mt-5 border-t border-dashed border-ink/12 pt-5">
+            <div className="mt-5 border-t border-dashed border-white/10 pt-5">
               {coupon ? (
                 <div className="flex items-center justify-between gap-3 rounded-2xl bg-forest/6 px-4 py-3">
                   <div className="flex min-w-0 items-center gap-2">
                     <Tag className="size-4 shrink-0 text-forest" />
                     <div className="min-w-0">
                       <p className="text-[13px] font-extrabold text-forest">{coupon.code}</p>
-                      <p className="truncate text-[11px] text-ink/50">{coupon.description}</p>
+                      <p className="truncate text-[11px] text-muted">{coupon.description}</p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setCoupon(null)}
                     aria-label="إلغاء الكود"
-                    className="grid size-8 shrink-0 place-items-center rounded-full text-ink/40 transition hover:bg-clay/10 hover:text-clay"
+                    className="grid size-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-clay/10 hover:text-clay"
                   >
                     <X className="size-4" />
                   </button>
@@ -376,7 +376,7 @@ export function CheckoutForm() {
                 <>
                   <div className="flex items-center gap-2">
                     <div className="relative flex-1">
-                      <Tag className="absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-ink/30" />
+                      <Tag className="absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
                       <input
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
@@ -390,12 +390,12 @@ export function CheckoutForm() {
                       type="button"
                       onClick={applyCoupon}
                       disabled={!couponInput.trim() || checkingCoupon}
-                      className="shrink-0 rounded-full border-2 border-forest px-5 py-3 text-[13px] font-bold text-forest transition hover:bg-forest hover:text-white disabled:opacity-40"
+                      className="shrink-0 rounded-full border-2 border-forest px-5 py-3 text-[13px] font-bold text-forest transition hover:bg-forest hover:text-[#04140e] disabled:opacity-40"
                     >
                       {checkingCoupon ? "…" : "تطبيق"}
                     </button>
                   </div>
-                  <p className="mt-2 text-[11px] text-ink/45">
+                  <p className="mt-2 text-[11px] text-muted">
                     جرّب: <b className="text-forest">WELCOME10</b> أو{" "}
                     <b className="text-forest">BALADI50</b>
                   </p>
@@ -403,8 +403,8 @@ export function CheckoutForm() {
               )}
             </div>
 
-            <div className="mt-5 space-y-2.5 border-t border-dashed border-ink/12 pt-5 text-sm">
-              <div className="flex justify-between text-ink/60">
+            <div className="mt-5 space-y-2.5 border-t border-dashed border-white/10 pt-5 text-sm">
+              <div className="flex justify-between text-muted">
                 <span>المجموع الفرعي</span>
                 <span className="font-bold text-ink">{formatEGP(subtotal)}</span>
               </div>
@@ -417,7 +417,7 @@ export function CheckoutForm() {
                   <span dir="ltr">- {formatEGP(discount)}</span>
                 </div>
               )}
-              <div className="flex justify-between text-ink/60">
+              <div className="flex justify-between text-muted">
                 <span>التوصيل — {city}</span>
                 <span className={`font-bold ${delivery === 0 ? "text-forest" : "text-ink"}`}>
                   {delivery === 0 ? "مجاني" : formatEGP(delivery)}
@@ -429,7 +429,7 @@ export function CheckoutForm() {
                   أضف {formatEGP(FREE_DELIVERY_THRESHOLD - subtotal)} وخد توصيل مجاني
                 </p>
               )}
-              <div className="flex items-center justify-between border-t border-ink/10 pt-3">
+              <div className="flex items-center justify-between border-t border-white/10 pt-3">
                 <span className="font-display text-base font-bold">الإجمالي</span>
                 <span className="font-display text-2xl font-extrabold text-forest">
                   {formatEGP(total)}
@@ -440,11 +440,11 @@ export function CheckoutForm() {
             <button
               type="submit"
               disabled={pending}
-              className="mt-6 w-full rounded-full bg-forest py-4.5 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgb(29_77_56/0.6)] transition hover:bg-forest-deep active:scale-[0.99] disabled:opacity-60"
+              className="mt-6 w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4.5 text-base font-bold text-[#04140e] shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
             >
               {pending ? "جاري تأكيد الطلب…" : `تأكيد الطلب — ${formatEGP(total)}`}
             </button>
-            <p className="mt-3 text-center text-[11px] leading-5 text-ink/45">
+            <p className="mt-3 text-center text-[11px] leading-5 text-muted">
               بتأكيد الطلب أنت توافق على سياسة الاستبدال والاسترجاع الخاصة بقناوي ماركت.
             </p>
           </section>

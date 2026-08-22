@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ExternalLink, ShoppingBasket } from "lucide-react";
+import { ExternalLink, ShoppingBag } from "lucide-react";
 import { AdminNav } from "@/components/admin/admin-nav";
 import { LogoutForm } from "@/components/admin/logout-form";
 import { isAdminSession } from "@/lib/admin-auth";
@@ -15,24 +15,26 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="min-h-screen bg-cream">
-      {/* top bar */}
-      <header className="bg-forest-deep text-cream">
+      <header className="border-b border-white/8 bg-surface">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-saffron text-forest-deep">
-              <ShoppingBasket className="size-5.5" strokeWidth={1.9} />
+            <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-forest to-forest-deep text-[#04140e]">
+              <ShoppingBag className="size-5" strokeWidth={2} />
             </span>
             <div className="leading-tight">
-              <p className="font-display text-lg font-extrabold">
-                قناوي <span className="text-saffron">ماركت</span>
+              <p className="font-display text-lg font-extrabold text-ink">
+                قناوي{" "}
+                <span className="bg-gradient-to-l from-forest to-saffron bg-clip-text text-transparent">
+                  ماركت
+                </span>
               </p>
-              <p className="text-[11px] text-cream/55">لوحة التحكم</p>
+              <p className="text-[11px] text-muted">لوحة التحكم</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="hidden items-center gap-1.5 rounded-full border border-cream/20 px-4 py-2 text-[13px] font-bold text-cream/80 transition hover:border-saffron hover:text-saffron sm:flex"
+              className="hidden items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-[13px] font-bold text-espresso transition hover:border-forest/40 hover:text-forest sm:flex"
             >
               <ExternalLink className="size-4" />
               عرض المتجر
