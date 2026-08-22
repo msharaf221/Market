@@ -33,7 +33,7 @@ export default async function SearchPage({
             البحث في قناوي ماركت
             <span className="h-px w-8 bg-clay" />
           </p>
-          <h1 className="mt-3 font-display text-3xl font-extrabold text-forest-deep sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
             قولي عايز إيه… وهنلاقيه
           </h1>
           <div className="mt-7">
@@ -44,20 +44,20 @@ export default async function SearchPage({
 
       <Reveal delay={0.08}>
         {visible.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-ink/15 bg-white/60 py-24 text-center">
-            <span className="grid size-20 place-items-center rounded-full bg-sand text-forest/50">
+          <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-white/10 bg-cream/70 py-24 text-center">
+            <span className="grid size-20 place-items-center rounded-full bg-elevated text-forest/50">
               <PackageSearch className="size-9" strokeWidth={1.5} />
             </span>
             <h2 className="font-display text-xl font-bold">
               مفيش نتايج عن «{query}»
             </h2>
-            <p className="max-w-sm text-sm leading-6 text-ink/50">
+            <p className="max-w-sm text-sm leading-6 text-muted">
               جرب كلمة تانية أقرب للمنتج، أو تصفح كل المنتجات — أكيد فيه اللي
               يناسبك.
             </p>
             <Link
               href="/products"
-              className="mt-2 rounded-full bg-forest px-7 py-3 text-sm font-bold text-white transition hover:bg-forest-deep"
+              className="mt-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-7 py-3 text-sm font-bold text-[#04140e] transition hover:brightness-110"
             >
               كل المنتجات
             </Link>
@@ -65,7 +65,7 @@ export default async function SearchPage({
         ) : (
           <>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm font-bold text-ink/60">
+              <p className="text-sm font-bold text-muted">
                 {query ? (
                   <>
                     {items.length} نتيجة عن <span className="text-forest">«{query}»</span>

@@ -1,6 +1,6 @@
 # قناوي ماركت — Qanawi Market 🛒
 
-متجر إلكتروني مصري (بقالة طازجة) بواجهة عربية كاملة RTL. مبني بـ **Next.js 16 (App Router) + Tailwind CSS 4 + PostgreSQL/Drizzle**.
+متجر إلكتروني مصري (بقالة طازجة) بواجهة عربية كاملة RTL وتصميم **Dark حديث** مستوحى من منصات الـ E-Commerce. مبني بـ **Next.js 16 (App Router) + Tailwind CSS 4 + PostgreSQL/Drizzle**.
 
 ## المزايا
 

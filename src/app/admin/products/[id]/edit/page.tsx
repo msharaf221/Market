@@ -19,8 +19,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-forest-deep">تعديل: {product.name}</h1>
-          <p className="mt-1 text-[13px] text-ink/50">
+          <h1 className="font-display text-2xl font-extrabold text-ink">تعديل: {product.name}</h1>
+          <p className="mt-1 text-[13px] text-muted">
             الرابط: <span className="font-mono" dir="ltr">{product.slug}</span>
           </p>
         </div>
@@ -28,13 +28,13 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
           <ProductDelete id={product.id} name={product.name} />
           <Link
             href="/products"
-            className="rounded-full border-2 border-ink/10 bg-white px-5 py-2.5 text-[13px] font-bold text-ink/60 transition hover:border-forest hover:text-forest"
+            className="rounded-full border-2 border-white/10 bg-surface px-5 py-2.5 text-[13px] font-bold text-muted transition hover:border-forest hover:text-forest"
           >
             عرض في المتجر
           </Link>
           <Link
             href="/admin/products"
-            className="flex items-center gap-1.5 text-sm font-bold text-ink/50 transition hover:text-forest"
+            className="flex items-center gap-1.5 text-sm font-bold text-muted transition hover:text-forest"
           >
             <ArrowRight className="size-4" />
             رجوع

@@ -5,12 +5,12 @@ import {
   BadgePercent,
   CheckCircle2,
   Flame,
-  Leaf,
   ShieldCheck,
-  ShoppingBasket,
+  ShoppingBag,
   Sparkles,
   Truck,
   Undo2,
+  Zap,
 } from "lucide-react";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { ProductCard } from "@/components/product-card";
@@ -31,16 +31,32 @@ const MARQUEE_ITEMS = [
   "خضروات وفاكهة طازجة يومياً",
   "مخبوزات سخنة كل ساعة",
   "توصيل خلال ساعتين",
-  "الدفع عند الاستلام",
+  "دفع آمن متعدد الطرق",
   "جودة مضمونة 100%",
-  "أسعار السوق البلدي",
+  "أسعار شفافة بدون مفاجآت",
 ];
 
 const VALUES = [
-  { icon: Truck, title: "توصيل سريع", desc: "خلال ساعتين داخل القاهرة والجيزة" },
-  { icon: ShieldCheck, title: "جودة مضمونة", desc: "نفرز كل حبة باليد قبل التغليف" },
-  { icon: BadgePercent, title: "سعر عادل", desc: "أسعار السوق البلدي بدون زيادة" },
-  { icon: Undo2, title: "استرجاع سهل", desc: "مش عاجبك؟ نبدله فوراً بدون أسئلة" },
+  {
+    icon: Truck,
+    title: "توصيل سريع",
+    desc: "خلال ساعتين داخل القاهرة والجيزة",
+  },
+  {
+    icon: ShieldCheck,
+    title: "جودة مضمونة",
+    desc: "فرز دقيق قبل التغليف والشحن",
+  },
+  {
+    icon: BadgePercent,
+    title: "سعر عادل",
+    desc: "أسعار واضحة وتنافسية كل يوم",
+  },
+  {
+    icon: Undo2,
+    title: "استرجاع سهل",
+    desc: "مش عاجبك؟ نبدله فوراً بدون أسئلة",
+  },
 ];
 
 export default async function HomePage() {
@@ -61,31 +77,35 @@ export default async function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(52rem 30rem at 85% -10%, rgb(224 165 46 / 0.12), transparent 60%), radial-gradient(40rem 26rem at 0% 110%, rgb(29 77 56 / 0.10), transparent 60%)",
+              "radial-gradient(56rem 32rem at 90% -5%, rgb(16 185 129 / 0.16), transparent 55%), radial-gradient(40rem 28rem at 0% 100%, rgb(56 189 248 / 0.08), transparent 55%)",
           }}
         />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:pb-24 lg:pt-16">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:pb-24 lg:pt-14">
           {/* copy */}
           <div className="relative z-10 text-center lg:text-right">
             <HeroReveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white px-4 py-2 text-[13px] font-bold text-forest shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-forest/25 bg-forest/10 px-4 py-2 text-[13px] font-bold text-moss shadow-[0_0_24px_-8px_rgb(16_185_129/0.5)]">
                 <Sparkles className="size-4 text-saffron" />
-                ماركت بلدي أونلاين — مفتوح كل يوم
+                متجر بقالة أونلاين — مفتوح 24/7
               </span>
             </HeroReveal>
 
-            <HeroReveal delay={0.12}>
-              <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.15] tracking-tight text-forest-deep sm:text-6xl lg:text-[4.2rem]">
-                خيرات بلدك،
+            <HeroReveal delay={0.1}>
+              <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.12] tracking-tight text-ink sm:text-6xl lg:text-[4.1rem]">
+                تسوّق أذكى،
                 <br />
-                <span className="text-flourish text-clay">
-                  توصل لحد باب بيتك
-                  <svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden>
+                <span className="text-flourish bg-gradient-to-l from-forest via-moss to-saffron bg-clip-text text-transparent">
+                  واستلم أسرع
+                  <svg
+                    viewBox="0 0 120 12"
+                    preserveAspectRatio="none"
+                    aria-hidden
+                  >
                     <path
                       d="M2 9C30 3 62 2 118 7"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="4"
+                      strokeWidth="3.5"
                       strokeLinecap="round"
                     />
                   </svg>
@@ -93,26 +113,22 @@ export default async function HomePage() {
               </h1>
             </HeroReveal>
 
-            <HeroReveal delay={0.24}>
-              <p className="mx-auto mt-6 max-w-md text-base leading-8 text-ink/60 lg:mx-0 lg:text-lg lg:leading-9">
-                قناوي ماركت بيجيبلك الطازج من المزرعة والفرن والمزرعة كل صباح:
-                خضار بلدي، أجبان دمياطي، عيش سخن، وقهوتك المفضلة — بأسعار السوق
-                وتوصيل خلال ساعتين.
+            <HeroReveal delay={0.2}>
+              <p className="mx-auto mt-6 max-w-md text-base leading-8 text-muted lg:mx-0 lg:text-lg lg:leading-9">
+                قناوي ماركت يجمع لك الطازج كل يوم: خضار، فاكهة، ألبان، مخبوزات
+                ومؤن — بواجهة حديثة، دفع آمن، وتوصيل خلال ساعتين لباب بيتك.
               </p>
             </HeroReveal>
 
-            <HeroReveal delay={0.36}>
+            <HeroReveal delay={0.3}>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <Link
-                  href="/products"
-                  className="group inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-base font-bold text-white shadow-[0_12px_30px_-10px_rgb(29_77_56/0.55)] transition hover:bg-forest-deep"
-                >
+                <Link href="/products" className="btn-primary text-base">
                   تسوق دلوقتي
-                  <ArrowLeft className="size-5 transition-transform group-hover:-translate-x-1" />
+                  <ArrowLeft className="size-5" />
                 </Link>
                 <Link
                   href="/products?sale=1"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-white px-7 py-[14px] text-base font-bold text-clay transition hover:border-clay/40"
+                  className="btn-secondary text-base text-clay"
                 >
                   <Flame className="size-5" />
                   عروض الأسبوع
@@ -120,18 +136,23 @@ export default async function HomePage() {
               </div>
             </HeroReveal>
 
-            <HeroReveal delay={0.48}>
+            <HeroReveal delay={0.4}>
               <div className="mt-10 flex items-center justify-center gap-6 text-center lg:justify-start lg:gap-8">
                 {[
                   { n: "12K+", l: "طلب سعيد" },
-                  { n: `${stats.avgRating}/5`, l: "تقييم عملائنا" },
-                  { n: "+2,500", l: "منتج طازج" },
+                  { n: `${stats.avgRating}/5`, l: "تقييم العملاء" },
+                  { n: "2h", l: "متوسط التوصيل" },
                 ].map((s, i) => (
-                  <div key={s.l} className={i > 0 ? "border-r border-ink/10 pr-6 lg:pr-8" : ""}>
-                    <p className="font-display text-2xl font-extrabold text-forest-deep sm:text-3xl">
+                  <div
+                    key={s.l}
+                    className={
+                      i > 0 ? "border-r border-white/10 pr-6 lg:pr-8" : ""
+                    }
+                  >
+                    <p className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
                       {s.n}
                     </p>
-                    <p className="mt-1 text-xs font-medium text-ink/50">{s.l}</p>
+                    <p className="mt-1 text-xs font-medium text-muted">{s.l}</p>
                   </div>
                 ))}
               </div>
@@ -139,50 +160,35 @@ export default async function HomePage() {
           </div>
 
           {/* visual */}
-          <HeroReveal delay={0.2} className="relative">
+          <HeroReveal delay={0.15} className="relative">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="arch relative aspect-[4/5] overflow-hidden shadow-[0_40px_80px_-30px_rgb(17_48_31/0.5)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8)]">
                 <Image
                   src="/images/hero.jpg"
-                  alt="تشكيلة خيرات طازجة من قناوي ماركت"
+                  alt="تشكيلة منتجات طازجة من قناوي ماركت"
                   fill
                   priority
                   sizes="(max-width: 1024px) 90vw, 44vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/25 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-cream via-cream/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-br from-forest/15 via-transparent to-sky/10" />
               </div>
 
-              {/* spinning badge */}
-              <div className="absolute -top-4 right-6 grid size-28 place-items-center sm:-right-6">
-                <svg viewBox="0 0 100 100" className="absolute inset-0 animate-spin-slow">
-                  <defs>
-                    <path id="circ" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
-                  </defs>
-                  <circle cx="50" cy="50" r="49" className="fill-saffron" />
-                  <text className="fill-forest-deep text-[10.5px] font-bold" style={{ fontFamily: "var(--font-body)" }}>
-                    <textPath href="#circ">قناوي ماركت • طازج يومياً • توصيل سريع •</textPath>
-                  </text>
-                </svg>
-                <Leaf className="relative size-8 text-forest-deep" strokeWidth={1.8} />
-              </div>
-
-              {/* floating chips */}
-              <div className="absolute -left-3 top-1/4 animate-float rounded-2xl border border-ink/8 bg-white/95 px-4 py-3 shadow-[0_16px_40px_-16px_rgb(27_26_21/0.35)] backdrop-blur sm:-left-8">
-                <div className="flex items-center gap-2.5">
-                  <span className="grid size-9 place-items-center rounded-full bg-forest/10 text-forest">
-                    <Truck className="size-4.5" />
-                  </span>
-                  <div>
-                    <p className="text-[13px] font-bold">توصيل خلال ساعتين</p>
-                    <p className="text-[11px] text-ink/50">للقاهرة والجيزة</p>
-                  </div>
+              {/* floating badge */}
+              <div className="absolute -top-3 right-4 flex items-center gap-2 rounded-2xl border border-white/10 bg-surface/90 px-3.5 py-2.5 shadow-lift backdrop-blur-xl sm:-right-4">
+                <span className="grid size-9 place-items-center rounded-xl bg-forest/15 text-forest">
+                  <Zap className="size-4.5" />
+                </span>
+                <div className="leading-tight">
+                  <p className="text-[12px] font-bold text-ink">توصيل Express</p>
+                  <p className="text-[11px] text-muted">خلال ساعتين</p>
                 </div>
               </div>
 
-              <div className="absolute -bottom-5 right-8 animate-float-slow rounded-2xl border border-ink/8 bg-white/95 p-3 shadow-[0_16px_40px_-16px_rgb(27_26_21/0.35)] backdrop-blur">
+              <div className="absolute -bottom-4 left-4 animate-float rounded-2xl border border-white/10 bg-surface/95 p-3 shadow-lift backdrop-blur-xl sm:left-0">
                 <div className="flex items-center gap-3">
-                  <span className="relative size-12 overflow-hidden rounded-xl bg-sand">
+                  <span className="relative size-12 overflow-hidden rounded-xl bg-elevated">
                     <Image
                       src="https://images.pexels.com/photos/17041732/pexels-photo-17041732.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=200&w=200"
                       alt="فراولة طازجة"
@@ -192,11 +198,14 @@ export default async function HomePage() {
                     />
                   </span>
                   <div className="leading-tight">
-                    <p className="text-[13px] font-bold">فراولة الموسم</p>
-                    <p className="mt-0.5 text-[12px] font-bold text-forest">45 ج.م <span className="font-normal text-ink/40">/ علبة</span></p>
+                    <p className="text-[13px] font-bold text-ink">فراولة الموسم</p>
+                    <p className="mt-0.5 text-[12px] font-bold text-forest">
+                      45 ج.م{" "}
+                      <span className="font-normal text-muted">/ علبة</span>
+                    </p>
                   </div>
-                  <span className="mr-1 grid size-8 place-items-center rounded-full bg-clay/10 text-clay">
-                    <ShoppingBasket className="size-4" />
+                  <span className="mr-1 grid size-8 place-items-center rounded-full bg-forest/15 text-forest">
+                    <ShoppingBag className="size-4" />
                   </span>
                 </div>
               </div>
@@ -205,16 +214,20 @@ export default async function HomePage() {
         </div>
 
         {/* marquee */}
-        <div className="marquee border-y border-ink/8 bg-sand/70 py-4">
+        <div className="marquee border-y border-white/8 bg-surface/70 py-3.5">
           <div className="marquee-track">
             {[0, 1].map((dup) => (
               <div key={dup} className="flex shrink-0 items-center">
                 {MARQUEE_ITEMS.map((item) => (
-                  <span key={`${dup}-${item}`} className="flex items-center" dir="rtl">
-                    <span className="mx-6 font-display text-sm font-bold text-forest-deep/80 sm:text-base">
+                  <span
+                    key={`${dup}-${item}`}
+                    className="flex items-center"
+                    dir="rtl"
+                  >
+                    <span className="mx-6 font-display text-sm font-bold text-espresso sm:text-base">
                       {item}
                     </span>
-                    <span className="inline-block size-2 rotate-45 rounded-[2px] bg-saffron" />
+                    <span className="inline-block size-1.5 rounded-full bg-forest shadow-[0_0_8px_rgb(16_185_129/0.8)]" />
                   </span>
                 ))}
               </div>
@@ -225,15 +238,17 @@ export default async function HomePage() {
 
       {/* ================= VALUES ================= */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {VALUES.map((v, i) => (
-            <Reveal key={v.title} delay={i * 0.08}>
-              <div className="flex h-full flex-col items-center gap-3 rounded-3xl border border-ink/8 bg-white p-6 text-center shadow-sm transition hover:border-forest/25">
-                <span className="grid size-12 place-items-center rounded-2xl bg-forest/8 text-forest">
-                  <v.icon className="size-6" strokeWidth={1.8} />
+            <Reveal key={v.title} delay={i * 0.06}>
+              <div className="flex h-full flex-col items-start gap-3 rounded-2xl border border-white/[0.07] bg-surface p-5 transition hover:border-forest/30 hover:brightness-110-2 sm:p-6">
+                <span className="grid size-11 place-items-center rounded-xl bg-forest/12 text-forest">
+                  <v.icon className="size-5.5" strokeWidth={1.8} />
                 </span>
-                <h3 className="font-display text-base font-bold">{v.title}</h3>
-                <p className="text-xs leading-5 text-ink/50">{v.desc}</p>
+                <h3 className="font-display text-base font-bold text-ink">
+                  {v.title}
+                </h3>
+                <p className="text-xs leading-5 text-muted">{v.desc}</p>
               </div>
             </Reveal>
           ))}
@@ -241,21 +256,18 @@ export default async function HomePage() {
       </section>
 
       {/* ================= CATEGORIES ================= */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-16">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
         <Reveal>
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold text-clay">
-                <span className="h-px w-8 bg-clay" />
-                تسوق براحتك
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold text-forest-deep sm:text-4xl">
-                اختار من أقسامنا
+              <p className="eyebrow">تسوّق بالأقسام</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+                اختار اللي محتاجه
               </h2>
             </div>
             <Link
               href="/products"
-              className="link-sweep hidden items-center gap-2 text-sm font-bold text-forest sm:flex"
+              className="link-sweep hidden items-center gap-2 text-sm font-bold text-moss sm:flex"
             >
               كل المنتجات
               <ArrowLeft className="size-4" />
@@ -265,27 +277,30 @@ export default async function HomePage() {
 
         <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-4 lg:overflow-visible">
           {cats.slice(0, 8).map((cat, i) => (
-            <Reveal key={cat.slug} delay={i * 0.06} className="snap-start">
+            <Reveal key={cat.slug} delay={i * 0.05} className="snap-start">
               <Link
                 href={`/products?category=${cat.slug}`}
-                className="group relative block w-60 overflow-hidden rounded-3xl sm:w-64 lg:w-auto"
+                className="group relative block w-60 overflow-hidden rounded-2xl border border-white/[0.07] sm:w-64 lg:w-auto"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                <div className="relative aspect-[4/5] overflow-hidden bg-elevated">
                   <Image
                     src={cat.image}
                     alt={cat.name}
                     fill
                     sizes="(max-width: 1024px) 240px, 25vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/85 via-forest-deep/15 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-cream via-cream/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-forest/0 via-transparent to-forest/20 opacity-0 transition group-hover:opacity-100" />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <p className="font-display text-lg font-extrabold">{cat.name}</p>
-                  <p className="mt-1 text-xs text-white/70">
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="font-display text-lg font-extrabold text-ink">
+                    {cat.name}
+                  </p>
+                  <p className="mt-1 text-xs text-muted">
                     {cat.tagline} • {cat.productCount} منتج
                   </p>
-                  <span className="mt-3 inline-flex size-8 items-center justify-center rounded-full bg-white/15 backdrop-blur transition group-hover:bg-saffron group-hover:text-forest-deep">
+                  <span className="mt-3 inline-flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-ink backdrop-blur transition group-hover:border-forest/40 group-hover:bg-forest group-hover:text-[#04140e]">
                     <ArrowLeft className="size-4" />
                   </span>
                 </div>
@@ -296,24 +311,21 @@ export default async function HomePage() {
       </section>
 
       {/* ================= FEATURED ================= */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-16">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
         <Reveal>
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold text-clay">
-                <span className="h-px w-8 bg-clay" />
-                مختارات قناوي
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold text-forest-deep sm:text-4xl">
-                منتجات مميزة تستاهل التجربة
+              <p className="eyebrow">مختارات قناوي</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+                منتجات مميزة
               </h2>
-              <p className="mt-2 max-w-lg text-sm leading-6 text-ink/55">
-                أعلى المنتجات تقييماً من عملائنا — جربها وانت مغمض.
+              <p className="mt-2 max-w-lg text-sm leading-6 text-muted">
+                أعلى المنتجات تقييماً من عملائنا — جاهزة للطلب الآن.
               </p>
             </div>
             <Link
               href="/products?sort=popular"
-              className="link-sweep hidden items-center gap-2 text-sm font-bold text-forest sm:flex"
+              className="link-sweep hidden items-center gap-2 text-sm font-bold text-moss sm:flex"
             >
               عرض الكل
               <ArrowLeft className="size-4" />
@@ -323,7 +335,7 @@ export default async function HomePage() {
 
         <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
           {featured.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 4) * 0.07}>
+            <Reveal key={p.id} delay={(i % 4) * 0.06}>
               <ProductCard product={p} priority={i < 4} />
             </Reveal>
           ))}
@@ -331,30 +343,34 @@ export default async function HomePage() {
       </section>
 
       {/* ================= SALE BAND ================= */}
-      <section className="relative my-10 overflow-hidden bg-forest-deep py-16 text-cream lg:my-16 lg:py-20">
-        <div className="dot-grid pointer-events-none absolute inset-0 opacity-25" />
+      <section className="relative my-8 overflow-hidden border-y border-white/8 bg-surface py-14 lg:my-12 lg:py-18">
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-50" />
         <div
           aria-hidden
-          className="pointer-events-none absolute -left-32 -top-32 size-96 rounded-full bg-saffron/15 blur-3xl"
+          className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-clay/15 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-24 -right-16 size-72 rounded-full bg-forest/15 blur-3xl"
         />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="flex items-center gap-2 text-sm font-bold text-saffron">
+                <p className="flex items-center gap-2 text-sm font-bold text-clay">
                   <Flame className="size-4" />
                   لفترة محدودة
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">
-                  عروض الأسبوع وفّر بجد
+                <h2 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
+                  عروض الأسبوع
                 </h2>
-                <p className="mt-2 max-w-md text-sm leading-6 text-cream/60">
+                <p className="mt-2 max-w-md text-sm leading-6 text-muted">
                   خصومات حقيقية على أكتر منتجات بتتطلب — لحد ما المخزون يخلص.
                 </p>
               </div>
               <Link
                 href="/products?sale=1"
-                className="inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3.5 text-sm font-bold text-forest-deep transition hover:bg-cream"
+                className="inline-flex items-center gap-2 rounded-full bg-clay px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-10px_rgb(244_63_94/0.55)] transition hover:brightness-110"
               >
                 شوف كل العروض
                 <ArrowLeft className="size-4" />
@@ -364,7 +380,7 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
             {sale.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 0.07}>
+              <Reveal key={p.id} delay={(i % 4) * 0.06}>
                 <ProductCard product={p} />
               </Reveal>
             ))}
@@ -373,64 +389,68 @@ export default async function HomePage() {
       </section>
 
       {/* ================= STORY ================= */}
-      <section id="story" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6 lg:py-24">
+      <section
+        id="story"
+        className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6 lg:py-20"
+      >
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal className="relative order-2 lg:order-1">
-            <div className="arch-sm relative mx-auto aspect-[4/5] max-w-md overflow-hidden shadow-[0_40px_80px_-30px_rgb(17_48_31/0.4)]">
+            <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)]">
               <Image
                 src="/images/story.jpg"
-                alt="سوق قناوي البلدي"
+                alt="فريق قناوي ماركت"
                 fill
                 sizes="(max-width: 1024px) 90vw, 44vw"
                 className="object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-cream/50 to-transparent" />
             </div>
-            <div className="absolute -bottom-6 left-4 rounded-3xl border border-ink/8 bg-white p-5 shadow-[0_20px_50px_-20px_rgb(27_26_21/0.35)] sm:left-10">
-              <p className="font-display text-4xl font-extrabold text-clay">27+</p>
-              <p className="mt-1 text-xs font-medium text-ink/55">سنة خبرة في اختيار الخيرات</p>
+            <div className="absolute -bottom-5 left-4 rounded-2xl border border-white/10 bg-surface/95 p-5 shadow-lift backdrop-blur-xl sm:left-8">
+              <p className="font-display text-4xl font-extrabold text-forest">
+                27+
+              </p>
+              <p className="mt-1 text-xs font-medium text-muted">
+                سنة خبرة في اختيار المنتجات
+              </p>
             </div>
           </Reveal>
 
           <div className="order-1 lg:order-2">
             <Reveal>
-              <p className="flex items-center gap-2 text-sm font-bold text-clay">
-                <span className="h-px w-8 bg-clay" />
-                قصتنا
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold leading-snug text-forest-deep sm:text-4xl">
-                من عربية خضار في 1998…
+              <p className="eyebrow">قصتنا</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold leading-snug text-ink sm:text-4xl">
+                من محل حيّ…
                 <br />
-                لماركت بيوصل لبابك
+                لمنصّة توصيل حديثة
               </h2>
             </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-6 text-base leading-8 text-ink/60">
-                بدأ الحاج قناوي بعربية خضار صغيرة في سوق الدقي، وكان عنده قاعدة
-                واحدة: «اللي مش ياكله لعيالي، مش هبيعه لحد». النهاردة الجيل
-                التاني كمّل المشوار بنفس القاعدة — بس بوابة أونلاين وتوصيل أسرع.
+            <Reveal delay={0.08}>
+              <p className="mt-6 text-base leading-8 text-muted">
+                بدأ قناوي كمحل بقالة محلّي بقاعدة واحدة: الجودة أولاً. النهاردة
+                نفس المعيار — بتجربة رقمية سريعة، دفع متعدد، وتتبع لحظي للطلبات.
               </p>
             </Reveal>
-            <Reveal delay={0.18}>
-              <ul className="mt-8 space-y-4">
+            <Reveal delay={0.14}>
+              <ul className="mt-8 space-y-3.5">
                 {[
-                  "نشتري مباشرة من المزارع من غير وسطاء",
-                  "فرز يدوي لكل طلب قبل ما يخرج من المخزن",
-                  "ثلاجات نقل مبردة للحوم والألبان",
-                  "لو أي حاجة مش طازة — نرجع فلوسك فوراً",
+                  "موردين مباشرين بدون وسطاء زيادة",
+                  "فرز وفحص قبل خروج كل طلب",
+                  "نقل مبرّد للحوم والألبان",
+                  "استرجاع فوري لو أي حاجة مش مطابقة",
                 ].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-[15px] font-medium text-ink/75">
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-[15px] font-medium text-espresso"
+                  >
                     <CheckCircle2 className="size-5 shrink-0 text-forest" />
                     {item}
                   </li>
                 ))}
               </ul>
             </Reveal>
-            <Reveal delay={0.26}>
-              <Link
-                href="/products"
-                className="mt-9 inline-flex items-center gap-2 rounded-full bg-forest px-8 py-4 text-sm font-bold text-white transition hover:bg-forest-deep"
-              >
-                اكتشف أقسامنا
+            <Reveal delay={0.2}>
+              <Link href="/products" className="btn-primary mt-9 text-sm">
+                اكتشف الأقسام
                 <ArrowLeft className="size-4" />
               </Link>
             </Reveal>
@@ -440,41 +460,43 @@ export default async function HomePage() {
 
       {/* ================= TESTIMONIALS ================= */}
       {topReviews.length > 0 && (
-        <section className="bg-sand/60 py-16 lg:py-20">
+        <section className="border-y border-white/8 bg-surface/50 py-14 lg:py-18">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Reveal>
               <div className="mb-10 text-center">
-                <p className="flex items-center justify-center gap-2 text-sm font-bold text-clay">
-                  <span className="h-px w-8 bg-clay" />
-                  كلام عملائنا
-                  <span className="h-px w-8 bg-clay" />
+                <p className="eyebrow mx-auto justify-center">
+                  آراء العملاء
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-extrabold text-forest-deep sm:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
                   ناس جربت وحكت
                 </h2>
               </div>
             </Reveal>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {topReviews.map((r, i) => (
-                <Reveal key={r.id} delay={(i % 3) * 0.08}>
-                  <figure className="flex h-full flex-col rounded-3xl border border-ink/8 bg-white p-6 shadow-sm">
+                <Reveal key={r.id} delay={(i % 3) * 0.07}>
+                  <figure className="flex h-full flex-col rounded-2xl border border-white/[0.07] bg-surface p-6">
                     <RatingStars rating={r.rating} />
-                    <blockquote className="mt-4 flex-1 text-[15px] leading-7 text-ink/75">
+                    <blockquote className="mt-4 flex-1 text-[15px] leading-7 text-espresso">
                       “{r.comment}”
                     </blockquote>
-                    <figcaption className="mt-5 flex items-center justify-between border-t border-ink/8 pt-4">
+                    <figcaption className="mt-5 flex items-center justify-between border-t border-white/8 pt-4">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-9 place-items-center rounded-full bg-forest/10 font-display text-sm font-bold text-forest">
+                        <span className="grid size-9 place-items-center rounded-full bg-forest/15 font-display text-sm font-bold text-forest">
                           {r.author.charAt(0)}
                         </span>
                         <div>
-                          <p className="text-sm font-bold">{r.author}</p>
-                          <p className="text-[11px] text-ink/45">{formatDateAR(r.createdAt)}</p>
+                          <p className="text-sm font-bold text-ink">
+                            {r.author}
+                          </p>
+                          <p className="text-[11px] text-muted">
+                            {formatDateAR(r.createdAt)}
+                          </p>
                         </div>
                       </div>
                       <Link
                         href={`/products/${r.productSlug}`}
-                        className="max-w-28 truncate text-[11px] font-bold text-forest underline-offset-4 hover:underline"
+                        className="max-w-28 truncate text-[11px] font-bold text-moss underline-offset-4 hover:underline"
                       >
                         {r.productName}
                       </Link>
@@ -488,24 +510,28 @@ export default async function HomePage() {
       )}
 
       {/* ================= NEWSLETTER ================= */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-l from-forest to-forest-deep px-6 py-14 text-center text-cream sm:px-12 lg:py-20">
-            <div className="dot-grid pointer-events-none absolute inset-0 opacity-20" />
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-surface-2 via-surface to-cream px-6 py-14 text-center sm:px-12 lg:py-16">
+            <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-24 -right-24 size-80 rounded-full bg-saffron/20 blur-3xl"
+              className="pointer-events-none absolute -bottom-24 -right-24 size-80 rounded-full bg-forest/20 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-sky/10 blur-3xl"
             />
             <div className="relative">
-              <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-saffron text-forest-deep">
-                <Leaf className="size-7" />
+              <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-forest to-forest-deep text-[#04140e] shadow-[0_12px_32px_-10px_rgb(16_185_129/0.6)]">
+                <Sparkles className="size-7" />
               </span>
-              <h2 className="mx-auto mt-6 max-w-xl font-display text-3xl font-extrabold leading-snug sm:text-4xl">
-                عروض كل خميس توصلك قبل ما تخلص
+              <h2 className="mx-auto mt-6 max-w-xl font-display text-3xl font-extrabold leading-snug text-ink sm:text-4xl">
+                عروض حصرية توصل لبريدك
               </h2>
-              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-cream/65">
-                اشترك في نشرتنا وهنبعتلك أفضل العروض والمنتجات الموسمية الجديدة —
-                رسالة واحدة في الأسبوع، من غير إزعاج.
+              <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-muted">
+                اشترك في نشرتنا وهنبعتلك أفضل العروض والمنتجات الجديدة — رسالة
+                واحدة في الأسبوع، من غير إزعاج.
               </p>
               <NewsletterForm />
             </div>

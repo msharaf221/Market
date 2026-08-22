@@ -43,7 +43,7 @@ export function SortSelect() {
         value={current}
         onChange={(e) => update({ sort: e.target.value === "newest" ? null : e.target.value })}
         aria-label="ترتيب المنتجات"
-        className="w-full appearance-none rounded-full border border-ink/10 bg-white py-3 pl-10 pr-5 text-sm font-semibold text-ink shadow-sm transition focus:border-forest focus:outline-none sm:w-auto"
+        className="w-full appearance-none rounded-full border border-white/10 bg-surface py-3 pl-10 pr-5 text-sm font-semibold text-ink shadow-sm transition focus:border-forest focus:outline-none sm:w-auto"
       >
         {SORT_OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>
@@ -51,7 +51,7 @@ export function SortSelect() {
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink/40" />
+      <ChevronDown className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
     </div>
   );
 }
@@ -107,9 +107,9 @@ function FiltersForm({
     <div className="space-y-7">
       {/* search */}
       <div>
-        <h3 className="mb-3 font-display text-sm font-bold text-forest-deep">ابحث</h3>
+        <h3 className="mb-3 font-display text-sm font-bold text-ink">ابحث</h3>
         <div className="relative">
-          <Search className="absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink/35" />
+          <Search className="absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -121,7 +121,7 @@ function FiltersForm({
 
       {/* categories */}
       <div>
-        <h3 className="mb-3 font-display text-sm font-bold text-forest-deep">الأقسام</h3>
+        <h3 className="mb-3 font-display text-sm font-bold text-ink">الأقسام</h3>
         <ul className="space-y-1">
           <li>
             <button
@@ -130,7 +130,7 @@ function FiltersForm({
                 onNavigate?.();
               }}
               className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
-                !category ? "bg-forest text-white" : "text-ink/70 hover:bg-white"
+                !category ? "bg-gradient-to-br from-forest to-forest-deep text-[#04140e]" : "text-espresso hover:bg-white/5"
               }`}
             >
               كل الأقسام
@@ -144,13 +144,13 @@ function FiltersForm({
                   onNavigate?.();
                 }}
                 className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
-                  category === c.slug ? "bg-forest text-white" : "text-ink/70 hover:bg-white"
+                  category === c.slug ? "bg-gradient-to-br from-forest to-forest-deep text-[#04140e]" : "text-espresso hover:bg-white/5"
                 }`}
               >
                 {c.name}
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] ${
-                    category === c.slug ? "bg-white/20" : "bg-ink/6 text-ink/45"
+                    category === c.slug ? "bg-surface/20" : "bg-white/10 text-muted"
                   }`}
                 >
                   {c.productCount}
@@ -163,7 +163,7 @@ function FiltersForm({
 
       {/* price */}
       <div>
-        <h3 className="mb-3 font-display text-sm font-bold text-forest-deep">السعر (ج.م)</h3>
+        <h3 className="mb-3 font-display text-sm font-bold text-ink">السعر (ج.م)</h3>
         <div className="flex items-center gap-2">
           <input
             value={min}
@@ -172,7 +172,7 @@ function FiltersForm({
             inputMode="numeric"
             className="input-base text-center"
           />
-          <span className="text-ink/40">—</span>
+          <span className="text-muted">—</span>
           <input
             value={max}
             onChange={(e) => setMax(e.target.value.replace(/[^\d]/g, ""))}
@@ -185,7 +185,7 @@ function FiltersForm({
 
       {/* toggles */}
       <div className="space-y-2.5">
-        <h3 className="mb-1 font-display text-sm font-bold text-forest-deep">خيارات سريعة</h3>
+        <h3 className="mb-1 font-display text-sm font-bold text-ink">خيارات سريعة</h3>
         {[
           { label: "العروض والخصومات فقط", active: sale, onClick: () => update({ sale: sale ? null : "1" }) },
           { label: "المتوفر حالياً فقط", active: inStock, onClick: () => update({ inStock: inStock ? null : "1" }) },
@@ -199,17 +199,17 @@ function FiltersForm({
             className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition ${
               t.active
                 ? "border-clay/40 bg-clay/8 text-clay"
-                : "border-ink/10 bg-white text-ink/70 hover:border-ink/25"
+                : "border-white/10 bg-surface text-espresso hover:border-white/20"
             }`}
           >
             {t.label}
             <span
               className={`relative h-5.5 w-10 rounded-full transition ${
-                t.active ? "bg-clay" : "bg-ink/15"
+                t.active ? "bg-clay" : "bg-white/10"
               }`}
             >
               <span
-                className={`absolute top-0.5 size-4.5 rounded-full bg-white shadow transition-all ${
+                className={`absolute top-0.5 size-4.5 rounded-full bg-surface shadow transition-all ${
                   t.active ? "right-0.5" : "right-5"
                 }`}
               />
@@ -227,7 +227,7 @@ function FiltersForm({
             router.replace("/products", { scroll: false });
             onNavigate?.();
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-full border border-ink/12 py-3 text-sm font-bold text-ink/70 transition hover:border-clay hover:text-clay"
+          className="flex w-full items-center justify-center gap-2 rounded-full border border-white/10 py-3 text-sm font-bold text-espresso transition hover:border-clay hover:text-clay"
         >
           <RotateCcw className="size-4" />
           مسح كل الفلاتر
@@ -252,7 +252,7 @@ export function ProductFilters({ categories }: { categories: CategoryOption[] })
       {/* mobile trigger */}
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 rounded-full border border-ink/10 bg-white px-5 py-3 text-sm font-bold shadow-sm transition hover:border-forest lg:hidden"
+        className="flex items-center gap-2 rounded-full border border-white/10 bg-surface px-5 py-3 text-sm font-bold shadow-sm transition hover:border-forest lg:hidden"
       >
         <SlidersHorizontal className="size-4" />
         الفلاتر
@@ -272,7 +272,7 @@ export function ProductFilters({ categories }: { categories: CategoryOption[] })
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="absolute inset-0 bg-ink/45 backdrop-blur-sm"
+              className="absolute inset-0 bg-white/10 backdrop-blur-sm"
             />
             <motion.div
               initial={{ x: "100%" }}
@@ -289,7 +289,7 @@ export function ProductFilters({ categories }: { categories: CategoryOption[] })
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="إغلاق"
-                  className="grid size-10 place-items-center rounded-full border border-ink/10 transition hover:bg-white"
+                  className="grid size-10 place-items-center rounded-full border border-white/10 transition hover:brightness-110"
                 >
                   <X className="size-5" />
                 </button>

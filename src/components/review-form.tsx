@@ -21,7 +21,7 @@ export function ReviewForm({
 
   return (
     <form
-      className="rounded-3xl border border-ink/8 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-3xl border border-white/[0.07] bg-surface p-6 shadow-sm sm:p-8"
       onSubmit={(e) => {
         e.preventDefault();
         if (author.trim().length < 2) {
@@ -56,8 +56,8 @@ export function ReviewForm({
         });
       }}
     >
-      <h3 className="font-display text-lg font-bold text-forest-deep">شاركنا رأيك</h3>
-      <p className="mt-1 text-sm text-ink/50">تقييمك بيساعد ناس كتير تختار صح</p>
+      <h3 className="font-display text-lg font-bold text-ink">شاركنا رأيك</h3>
+      <p className="mt-1 text-sm text-muted">تقييمك بيساعد ناس كتير تختار صح</p>
 
       <div className="mt-5 flex items-center gap-1.5">
         {[1, 2, 3, 4, 5].map((i) => (
@@ -74,13 +74,13 @@ export function ReviewForm({
               className={`size-7 ${
                 i <= (hover || rating)
                   ? "fill-saffron text-saffron"
-                  : "fill-ink/8 text-ink/8"
+                  : "fill-white/10 text-white/10"
               } transition-colors`}
               strokeWidth={1}
             />
           </button>
         ))}
-        <span className="mr-2 text-sm font-bold text-ink/60">
+        <span className="mr-2 text-sm font-bold text-muted">
           {["", "ضعيف", "مقبول", "جيد", "جامد", "ممتاز"][hover || rating]}
         </span>
       </div>
@@ -105,7 +105,7 @@ export function ReviewForm({
       <button
         type="submit"
         disabled={pending}
-        className="mt-5 rounded-full bg-forest px-8 py-3.5 text-sm font-bold text-white transition hover:bg-forest-deep disabled:opacity-50"
+        className="mt-5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-8 py-3.5 text-sm font-bold text-[#04140e] transition hover:brightness-110 disabled:opacity-50"
       >
         {pending ? "جاري النشر…" : "انشر التقييم"}
       </button>

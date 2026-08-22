@@ -74,14 +74,14 @@ export function PaymentCardForm({
   return (
     <form
       onSubmit={pay}
-      className="rounded-3xl border-2 border-dashed border-forest/30 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-3xl border-2 border-dashed border-forest/30 bg-surface p-6 shadow-sm sm:p-8"
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-bold text-forest-deep">
+        <p className="flex items-center gap-2 text-sm font-bold text-ink">
           <CreditCard className="size-5 text-forest" />
           ادفع ببطاقتك دلوقتي
         </p>
-        <span className="rounded-full bg-sand px-3 py-1 text-[12px] font-bold text-forest">
+        <span className="rounded-full bg-elevated px-3 py-1 text-[12px] font-bold text-forest">
           {formatEGP(totalCents)}
         </span>
       </div>
@@ -136,16 +136,16 @@ export function PaymentCardForm({
       <button
         type="submit"
         disabled={pending}
-        className="mt-6 w-full rounded-full bg-forest py-4 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgb(29_77_56/0.6)] transition hover:bg-forest-deep active:scale-[0.99] disabled:opacity-60"
+        className="mt-6 w-full rounded-full bg-gradient-to-br from-forest to-forest-deep py-4 text-base font-bold text-[#04140e] shadow-[0_14px_34px_-12px_rgb(16_185_129/0.55)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
       >
         {pending ? "جاري إتمام الدفع…" : `ادفع ${formatEGP(totalCents)} بأمان`}
       </button>
 
-      <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-ink/45">
+      <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-muted">
         <Lock className="size-3.5" />
         معاملة مشفرة — بنقدرش نشوف أو نخزن رقم بطاقتك.
       </p>
-      <p className="mt-2 rounded-xl bg-sand/60 px-3 py-2 text-center text-[11px] leading-5 text-ink/55">
+      <p className="mt-2 rounded-xl bg-surface/60 px-3 py-2 text-center text-[11px] leading-5 text-muted">
         <b>أرقام تجريبية:</b> قبول <span className="font-mono" dir="ltr">4242 4242 4242 4242</span> ·
         رفض <span className="font-mono" dir="ltr">4000 0000 0000 0002</span> — تاريخ مستقبلي و CVV
         أي 3 أرقام.

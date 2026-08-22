@@ -9,7 +9,7 @@ export function NewsletterForm() {
 
   return (
     <form
-      className="mx-auto mt-8 flex w-full max-w-md items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 backdrop-blur"
+      className="mx-auto mt-8 flex w-full max-w-md items-center gap-2 rounded-full border border-white/12 bg-cream/60 p-1.5 backdrop-blur"
       onSubmit={(e) => {
         e.preventDefault();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -22,7 +22,7 @@ export function NewsletterForm() {
         setEmail("");
       }}
     >
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-cream">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-forest/15 text-forest">
         <Mail className="size-4.5" />
       </span>
       <input
@@ -30,12 +30,12 @@ export function NewsletterForm() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="بريدك الإلكتروني"
-        className="min-w-0 flex-1 bg-transparent px-2 text-sm text-cream placeholder:text-cream/50 focus:outline-none"
+        className="min-w-0 flex-1 bg-transparent px-2 text-sm text-ink placeholder:text-muted focus:outline-none"
         dir="rtl"
       />
       <button
         type="submit"
-        className="flex shrink-0 items-center gap-1.5 rounded-full bg-saffron px-5 py-2.5 text-sm font-bold text-forest-deep transition hover:bg-cream"
+        className="flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-5 py-2.5 text-sm font-bold text-[#04140e] transition hover:brightness-110"
       >
         اشترك
         <Send className="size-4" />

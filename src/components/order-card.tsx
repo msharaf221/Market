@@ -28,17 +28,17 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
   const paid = orderIsPaid(order.status, order.paymentMethod);
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-ink/8 bg-white shadow-[0_20px_60px_-30px_rgb(27_26_21/0.25)]">
+    <article className="overflow-hidden rounded-3xl border border-white/[0.07] bg-surface shadow-[0_20px_60px_-30px_rgb(27_26_21/0.25)]">
       {/* header band */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-forest-deep px-6 py-5 text-cream sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-surface px-6 py-5 text-ink sm:px-8">
         <div>
-          <p className="text-[11px] text-cream/55">رقم الطلب</p>
+          <p className="text-[11px] text-muted">رقم الطلب</p>
           <p className="font-display text-xl font-extrabold tracking-wide" dir="ltr">
             {order.orderNumber}
           </p>
         </div>
         <div className="text-left">
-          <p className="text-[11px] text-cream/55">{new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(order.createdAt)}</p>
+          <p className="text-[11px] text-muted">{new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }).format(order.createdAt)}</p>
           <p className="text-sm font-bold text-saffron">
             {PAYMENT_METHODS[order.paymentMethod] ?? order.paymentMethod}
           </p>
@@ -85,7 +85,7 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
           <CheckCircle2 className="size-5 shrink-0" />
           تم الدفع بنجاح
           {order.receiptId && (
-            <span className="text-[11px] font-semibold text-ink/50">
+            <span className="text-[11px] font-semibold text-muted">
               — إيصال{" "}
               <b className="font-mono" dir="ltr">
                 {order.receiptId}
@@ -99,7 +99,7 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
       )}
 
       {/* timeline */}
-      <div className="border-b border-ink/8 px-6 py-6 sm:px-8">
+      <div className="border-b border-white/[0.07] px-6 py-6 sm:px-8">
         <div className="flex items-center justify-between">
           {ORDER_STEPS.map((s, i) => {
             const Icon = STEP_ICONS[i];
@@ -110,28 +110,28 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
                   <span
                     className={`grid size-10 place-items-center rounded-full border-2 ${
                       active
-                        ? "border-forest bg-forest text-white"
-                        : "border-ink/12 bg-white text-ink/35"
+                        ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-[#04140e]"
+                        : "border-white/10 bg-surface text-muted"
                     }`}
                   >
                     <Icon className="size-4.5" />
                   </span>
                   <span
                     className={`text-[10px] font-bold sm:text-[11px] ${
-                      active ? "text-forest" : "text-ink/40"
+                      active ? "text-forest" : "text-muted"
                     }`}
                   >
                     {s.label}
                   </span>
                 </div>
                 {i < ORDER_STEPS.length - 1 && (
-                  <span className="mx-1 mb-5 h-0.5 flex-1 rounded-full bg-ink/10 sm:mx-2" />
+                  <span className="mx-1 mb-5 h-0.5 flex-1 rounded-full bg-white/10 sm:mx-2" />
                 )}
               </div>
             );
           })}
         </div>
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] text-ink/50">
+        <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[12px] text-muted">
           <Clock className="size-3.5 text-forest" />
           {stepIndex >= 2
             ? "المندوب في الطريق — استعد لاستلام طلبك"
@@ -145,14 +145,14 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
       <ul className="divide-y divide-ink/6 px-6 sm:px-8">
         {order.items.map((item) => (
           <li key={item.id} className="flex items-center gap-3 py-4">
-            <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-sand">
+            <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-elevated">
               {item.image && (
                 <Image src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
               )}
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold">{item.name}</p>
-              <p className="text-[11px] text-ink/45">
+              <p className="text-[11px] text-muted">
                 {item.unit} × {item.qty}
               </p>
             </div>
@@ -164,8 +164,8 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
       </ul>
 
       {/* totals */}
-      <div className="space-y-2 border-t border-ink/8 bg-sand/40 px-6 py-5 text-sm sm:px-8">
-        <div className="flex justify-between text-ink/60">
+      <div className="space-y-2 border-t border-white/[0.07] bg-surface/50 px-6 py-5 text-sm sm:px-8">
+        <div className="flex justify-between text-muted">
           <span>المجموع الفرعي</span>
           <span>{formatEGP(order.subtotalCents)}</span>
         </div>
@@ -178,30 +178,30 @@ export function OrderCard({ order }: { order: TrackedOrder }) {
             <span dir="ltr">- {formatEGP(order.discountCents)}</span>
           </div>
         )}
-        <div className="flex justify-between text-ink/60">
+        <div className="flex justify-between text-muted">
           <span>التوصيل</span>
           <span>{order.deliveryCents === 0 ? "مجاني" : formatEGP(order.deliveryCents)}</span>
         </div>
-        <div className="flex justify-between border-t border-ink/10 pt-3 font-display text-base font-extrabold text-forest-deep">
+        <div className="flex justify-between border-t border-white/10 pt-3 font-display text-base font-extrabold text-ink">
           <span>الإجمالي</span>
           <span>{formatEGP(order.totalCents)}</span>
         </div>
       </div>
 
       {/* address */}
-      <div className="flex flex-wrap gap-x-10 gap-y-4 border-t border-ink/8 px-6 py-5 text-sm sm:px-8">
-        <p className="flex items-start gap-2 text-ink/65">
+      <div className="flex flex-wrap gap-x-10 gap-y-4 border-t border-white/[0.07] px-6 py-5 text-sm sm:px-8">
+        <p className="flex items-start gap-2 text-muted">
           <MapPin className="mt-0.5 size-4 shrink-0 text-forest" />
           <span>
             {order.city} — {order.address}
           </span>
         </p>
-        <p className="flex items-center gap-2 text-ink/65">
+        <p className="flex items-center gap-2 text-muted">
           <Phone className="size-4 shrink-0 text-forest" />
           <span dir="ltr">{order.phone}</span>
         </p>
         {order.paymentMethod === "wallet" && order.walletCode && (
-          <p className="flex items-center gap-2 text-ink/65">
+          <p className="flex items-center gap-2 text-muted">
             <Wallet className="size-4 shrink-0 text-forest" />
             <span>
               كود التحويل:{" "}

@@ -29,13 +29,13 @@ export function SearchBox() {
   return (
     <div>
       <div className="relative mx-auto w-full max-w-2xl">
-        <Search className="absolute right-5 top-1/2 size-5 -translate-y-1/2 text-ink/35" />
+        <Search className="absolute right-5 top-1/2 size-5 -translate-y-1/2 text-muted" />
         <input
           autoFocus
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="إيه اللي ناوي تشتريه؟ خضار، عسل، عيش سخن…"
-          className="w-full rounded-full border-2 border-ink/10 bg-white py-5 pl-6 pr-14 text-base font-semibold shadow-[0_24px_60px_-24px_rgb(27_26_21/0.35)] outline-none transition placeholder:font-normal placeholder:text-ink/35 focus:border-forest"
+          className="w-full rounded-full border-2 border-white/10 bg-surface py-5 pl-6 pr-14 text-base font-semibold shadow-[0_24px_60px_-24px_rgb(27_26_21/0.35)] outline-none transition placeholder:font-normal placeholder:text-muted focus:border-forest"
         />
       </div>
       <div className="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-2">
@@ -46,8 +46,8 @@ export function SearchBox() {
             onClick={() => setQ(s)}
             className={`rounded-full border px-4 py-1.5 text-xs font-bold transition ${
               q === s
-                ? "border-forest bg-forest text-white"
-                : "border-ink/10 bg-white text-ink/60 hover:border-forest/40 hover:text-forest"
+                ? "border-forest bg-gradient-to-br from-forest to-forest-deep text-[#04140e]"
+                : "border-white/10 bg-surface text-muted hover:border-forest/40 hover:text-forest"
             }`}
           >
             {s}

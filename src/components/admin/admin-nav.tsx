@@ -15,18 +15,18 @@ const LINKS = [
 export function AdminNav() {
   const pathname = usePathname();
   return (
-    <nav className="mx-auto max-w-6xl px-4 sm:px-6">
-      <div className="flex gap-1 overflow-x-auto">
+    <nav className="border-b border-white/8 bg-sand/50">
+      <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 sm:px-6">
         {LINKS.map((l) => {
           const active = l.href === "/admin" ? pathname === "/admin" : pathname.startsWith(l.href);
           return (
             <Link
               key={l.href}
               href={l.href}
-              className={`flex shrink-0 items-center gap-2 rounded-t-xl border-b-2 px-4 py-3 text-sm font-bold transition ${
+              className={`flex shrink-0 items-center gap-2 border-b-2 px-4 py-3.5 text-sm font-bold transition ${
                 active
-                  ? "border-forest bg-forest/5 text-forest-deep"
-                  : "border-transparent text-ink/50 hover:bg-white hover:text-ink"
+                  ? "border-forest text-forest"
+                  : "border-transparent text-muted hover:text-ink"
               }`}
             >
               <l.icon className="size-4" />

@@ -65,10 +65,10 @@ export default async function ProductsPage({
             <span className="h-px w-8 bg-clay" />
             تسوق
           </p>
-          <h1 className="mt-3 font-display text-3xl font-extrabold text-forest-deep sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl">
             {filters.sale ? "عروض وخصومات الأسبوع" : "كل منتجاتنا"}
           </h1>
-          <p className="mt-2 text-sm text-ink/55">
+          <p className="mt-2 text-sm text-muted">
             {total > 0 ? `${total} منتج جاهز يوصلك لحد الباب` : "جاري تحميل المنتجات…"}
           </p>
         </div>
@@ -77,7 +77,7 @@ export default async function ProductsPage({
       <div className="flex flex-col gap-8 lg:flex-row">
         {/* sidebar */}
         <aside className="shrink-0 lg:w-64">
-          <div className="lg:sticky lg:top-28 lg:rounded-3xl lg:border lg:border-ink/8 lg:bg-sand/40 lg:p-5">
+          <div className="lg:sticky lg:top-28 lg:rounded-3xl lg:border lg:border-white/[0.07] lg:bg-surface/50 lg:p-5">
             <ProductFilters categories={cats} />
           </div>
         </aside>
@@ -93,7 +93,7 @@ export default async function ProductsPage({
                   <Link
                     key={chip.label}
                     href={chip.remove}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-forest px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-clay"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-forest to-forest-deep px-3.5 py-1.5 text-xs font-bold text-[#04140e] transition hover:brightness-110"
                   >
                     {chip.label}
                     <X className="size-3.5" />
@@ -105,17 +105,17 @@ export default async function ProductsPage({
 
           {/* grid */}
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-ink/15 bg-white/60 py-24 text-center">
-              <span className="grid size-20 place-items-center rounded-full bg-sand text-forest/50">
+            <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-white/10 bg-cream/70 py-24 text-center">
+              <span className="grid size-20 place-items-center rounded-full bg-elevated text-forest/50">
                 <PackageSearch className="size-9" strokeWidth={1.5} />
               </span>
               <h2 className="font-display text-xl font-bold">مفيش نتائج مطابقة</h2>
-              <p className="max-w-sm text-sm leading-6 text-ink/50">
+              <p className="max-w-sm text-sm leading-6 text-muted">
                 جرب توسّع نطاق البحث أو امسح الفلاتر — أكيد هتلاقي حاجة تعجبك.
               </p>
               <Link
                 href="/products"
-                className="mt-2 rounded-full bg-forest px-6 py-3 text-sm font-bold text-white transition hover:bg-forest-deep"
+                className="mt-2 rounded-full bg-gradient-to-br from-forest to-forest-deep px-6 py-3 text-sm font-bold text-[#04140e] transition hover:brightness-110"
               >
                 عرض كل المنتجات
               </Link>

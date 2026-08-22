@@ -37,7 +37,7 @@ export function ProductDelete({ id, name }: { id: number; name: string }) {
       type="button"
       onClick={del}
       disabled={busy}
-      className="grid size-9 place-items-center rounded-full text-ink/35 transition hover:bg-clay/10 hover:text-clay disabled:opacity-40"
+      className="grid size-9 place-items-center rounded-full text-muted transition hover:bg-clay/10 hover:text-clay disabled:opacity-40"
       aria-label={`حذف ${name}`}
     >
       <Trash2 className="size-4" />
