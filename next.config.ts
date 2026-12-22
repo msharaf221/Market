@@ -13,7 +13,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // في بيئة Dev: المتصفح بيحمل صور Pexels مباشرة (بدون تمرير عبر السيرفر)
     // في الإنتاج تقدر تشيلها لتفعيل الـ optimization
-    unoptimized: true,
+    // Dev keeps the direct browser load (see the note above). Production uses the
+    // built-in optimizer, so the hero and story photos are served as AVIF/WebP at the
+    // size the layout actually asks for instead of the full 365KB JPEG.
+    unoptimized: process.env.NODE_ENV === "development",
   },
 };
 
